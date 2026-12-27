@@ -27,6 +27,7 @@
 ## 约束
 
 - 纯静态、零依赖：`index.html` + `styles.css` + `game.js` 三个运行文件，经典脚本（非 ES Module）以兼容 `file://`。
+- 线上地址：<https://boat.lucumt.info>（GitHub Pages 分支部署 `main` 根目录 + `CNAME`，`.nojekyll` 跳过 Jekyll；备用 <https://flyfox-game.github.io/boat/>），不依赖自定义 Actions 工作流。
 - 仅两套开源字体（得意黑、Barlow Condensed，OFL 1.1）以 base64 内嵌进 `styles.css`，由 `tools/build.mjs` 替换占位符生成。
 - 物理与玩法常量集中在 `src/00-config.js`，`window.__TIDE__` 暴露全部关键状态与确定性模拟接口供自动化测试。
 - 开发环境为 Windows + Node.js 22+ + 本机 Edge / Chrome；测试仅用 Node 内置模块（`node:test`、`fetch`、`WebSocket`）。
@@ -150,7 +151,7 @@
 
 ## 验收标准
 
-1. 双击 `index.html` 即可游玩；全程零外部请求；GitHub 链接指向 <https://github.com/flyfox-game/boat>。
+1. 双击 `index.html` 即可游玩，或访问线上版 <https://boat.lucumt.info>；全程零外部请求；GitHub 链接指向 <https://github.com/flyfox-game/boat>。
 2. 昼夜切换、三档难度 × 六条非圆环左右弯赛道、可调时限（默认 5 分钟）、导航视图（位置 / 剩余距离 / ETA）、四向灯光提示均可用。
 3. 轻点方向键只转一小步（约 2.6°）；按住只缓慢回转；六条赛道均同时存在左弯与右弯。
 4. 撞边 / 障碍原地打圈 2 秒，撞艇双方打圈 4 秒；碰撞后弹开 ≥ 2 个车身（7.8 m）；等待期间位置冻结；结束后艇首自动回正且不会立刻重撞。

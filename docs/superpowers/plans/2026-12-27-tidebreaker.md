@@ -172,6 +172,7 @@
 - [x] 中英文 README 与两份架构文档同步：转向模型、碰撞弹开算法、新赛道数据、AI 参数、logo、调试接口、测试覆盖、截图与构建统计。
 - [x] `docs/superpowers/` 设计文档与实现计划（记录九项追加需求的设计演进）。
 - [x] 删除临时校验脚本（`tools/_trackcheck.mjs`），确认无 `node_modules` / `package.json` 残留。
+- [x] 文档补充线上访问地址 <https://boat.lucumt.info>（GitHub Pages 分支部署 + `CNAME` + `.nojekyll`，备用 <https://flyfox-game.github.io/boat/>），移除自定义 Actions 工作流。
 
 ### Task 10: 最终验证清单
 
@@ -179,4 +180,4 @@
 - [x] `node --check game.js` 通过。
 - [x] `node --test tests/game.test.mjs` 13/13 通过。
 - [x] `node tools/screenshots.mjs` 无错误输出，截图与海报已更新。
-- [x] 全程未执行任何 git 操作。
+- [x] 应用户要求提交并推送至 <https://github.com/flyfox-game/boat>（`main` 分支，提交者为 `lucumt`），GitHub Pages 已发布线上版 <https://boat.lucumt.info>。

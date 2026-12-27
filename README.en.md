@@ -4,6 +4,7 @@
 
 A **3D jetski racing game** built with pure HTML, CSS and vanilla JavaScript. Ten jetskis launch side by side from the same start line and battle nine AI rivals across six hand-built water circuits, every one a non-circular course with both left and right bends. Hold accelerate longer to build speed up to **200 km/h**; each tap of Left / Right only turns the bow a small step (~2.6°), while holding turns slowly. Hitting the course edge or an obstacle spins your boat in place for **2 seconds**, hitting another jetski spins both boats for **4 seconds**; in every case the boat is first thrown **two boat lengths (7.8 m)** clear of what it hit so it cannot re-collide when the spin ends, and then the bow automatically realigns with the course direction. The hulls are slender (half the usual width) and each boat carries its own logo badge with a distinct vector emblem, shown in 3D labels, on the navigation mini-map and in result standings. The race ends the instant any boat crosses the finish line.
 
+- **Play online**: <https://boat.lucumt.info> (GitHub Pages custom domain; fallback <https://flyfox-game.github.io/boat/>). Works in desktop and mobile browsers.
 - **Open locally and play**: double-click `index.html` in any modern browser. No Node.js, npm, third-party packages, network access or build step is required to play.
 - **Repository**: <https://github.com/flyfox-game/boat> (the GitHub button at the top-right of the page links straight to it).
 - **Zero dependencies, fully offline**: no libraries, no CDN, no external images or audio files. The 3D scenes are drawn in real time by a custom Canvas 2D software-3D pipeline, and the soundtrack, engine and sound effects are synthesised with the Web Audio API. The only bundled assets are two open-source typefaces (Smiley Sans and Barlow Condensed, OFL 1.1) embedded as base64 in `styles.css`.
@@ -38,7 +39,9 @@ A **3D jetski racing game** built with pure HTML, CSS and vanilla JavaScript. Te
 
 ## Quick Start
 
-1. Double-click **`index.html`** (or drag it into a browser window). Keep `styles.css` and `game.js` beside it. Desktop Edge / Chrome are recommended; any static file server also works (`npx serve .`, `python -m http.server 8000`).
+> **Two ways to play**: double-click `index.html` to open and play locally, or visit <https://boat.lucumt.info> for the online version.
+
+1. Double-click **`index.html`** (or drag it into a browser window). Keep `styles.css` and `game.js` beside it. Desktop Edge / Chrome are recommended; you can also go straight to the online version at <https://boat.lucumt.info>, or use any static file server (`npx serve .`, `python -m http.server 8000`).
 2. On the main menu, choose a difficulty, one of its two circuits and the race time limit (default **5 minutes**, adjustable from 1 to 15 minutes) in the Race Control panel.
 3. Click **鸣笛出发** (Start Race) or press `Enter`. During the 3-2-1 countdown the camera pulls back to show all ten boats lined up on the start line; at GO it smoothly pushes in to the chase view.
 4. Because of browser autoplay policies, audio starts after your first click or key press. The sound button changes from “点击开声” to “音乐 开”; background music then plays continuously through the menu, race, pause and result screens.
@@ -78,7 +81,7 @@ A **3D jetski racing game** built with pure HTML, CSS and vanilla JavaScript. Te
 | 11 | Statistics and sharing of history | Up to 60 races persisted in `localStorage`. The Race Archive shows total races, wins, win rate, best win, a rank-distribution bar chart, recent form, per-difficulty records and a full table; supports sharing archive / single-race posters, copying text, saving PNG and system sharing |
 | 12 | 3D scene presentation | Custom Canvas 2D software-3D pipeline: perspective camera, near-plane clipping, painter's sorting, double-sided lighting, distance fog, procedural jetski / prop / obstacle / gate meshes, spray particles, soft foam wakes, glow sprites and 3D labels carrying each boat's own logo badge and staggered in two rows |
 | 13 | Bilingual design and readme docs modelled on `shooting` | This file, `README.md`, `ARCHITECTURE.md` and `ARCHITECTURE.zh-CN.md`, plus `docs/superpowers/` design notes and plan; same directory layout, build script, CDP test harness and screenshot workflow as `shooting` |
-| 14 | Never commit or push proactively | No `git init`, `commit` or `push` was run; `boat/` is a plain directory |
+| 14 | Never commit or push proactively | No git operations were run during development; commits and pushes happen only when the user explicitly asks — after that request the code was pushed to <https://github.com/flyfox-game/boat> (`main`, live at <https://boat.lucumt.info>) |
 | 15 | Multiple circuits and a navigation view showing current location and time to finish | Six circuits across three difficulties. The top-right mini-map draws the whole ribbon, obstacles, four gates and each boat's own logo badge (the player with a pulsing ring and heading pointer), with progress %, remaining metres, ETA (`约 mm:ss`) and a progress bar |
 | 16 | Up accelerates, down decelerates, left/right steers, with matching light cues | Keyboard `↑↓←→` (plus `WASD`) and on-screen buttons. The four Control Lights keys glow green / red / amber while held, matching the 3D bow / exhaust glow, stern brake lamps and left / right amber signal lamps; the HUD hint describes the active light state |
 | Added | All jetskis share the same start line | All ten boats line up laterally at `s = 0` with spacing larger than the collision distance; the countdown camera pulls back to show the full grid |
@@ -188,6 +191,8 @@ boat/
 ├── README.md / README.en.md       # Chinese / English readme
 ├── ARCHITECTURE.zh-CN.md / ARCHITECTURE.md  # Chinese / English architecture design
 ├── tidebreaker-game-page.png      # Hero screenshot used above
+├── CNAME                          # GitHub Pages custom domain (boat.lucumt.info)
+├── .nojekyll                      # Skip Jekyll processing and publish files as-is
 ├── docs/superpowers/
 │   ├── specs/2026-12-27-tidebreaker-design.md  # Requirements and design decisions
 │   └── plans/2026-12-27-tidebreaker.md         # Implementation and verification plan
@@ -217,6 +222,7 @@ boat/
 - **State machine**: `menu → countdown → playing ⇄ paused`, `playing → finished → countdown / menu`.
 - **Main loop**: `requestAnimationFrame` → `game.frame(dt)` (theme transition, simulation, camera, engine audio) → `game.render()` (sky, world, boats, effects, glows, labels, speed lines) → `ui.syncHUD()` (rank, timer, speed, lights, spin banner, navigation map).
 - **Source concatenation**: `node tools/build.mjs` uses only Node built-ins to wrap `src/00-…` through `80-…` in one IIFE as `game.js`, and replaces the five `__FONT_*__` tokens in `src/styles.css` with base64 woff2 data URIs from `assets/fonts/`. Playing never needs this script.
+- **Online hosting and deployment**: the site is published by GitHub Pages' branch deployment straight from the root of `main`, with no custom GitHub Actions workflow; the root `CNAME` file sets the custom domain `boat.lucumt.info` and `.nojekyll` serves files as plain static assets. Live at <https://boat.lucumt.info> (fallback <https://flyfox-game.github.io/boat/>); pushing to `main` makes GitHub rebuild and republish automatically.
 - **Debug interface**: `window.__TIDE__` exposes `game / audio / ui / renderer / effects / config / share`, plus `getState()`, `getGeo(id)`, `getNavigationInfo()`, `startRaceNow(opts)`, `teleportBoat(id, s, lateral, yawOffset, speed)`, `forceSpin(id, cause)`, `setBoatSpeed(id, speed)`, `getBoatMesh(id)`, `logoSvgMarkup(id)`, `drawBoatLogo(...)`, `debugSimulate(seconds, input)`, `addTestRecord(rec)` and `getEventLog()`; `config.physics` exposes the four dynamic physics pure functions, and `config` also exposes constants such as `LOGOS / BOAT_LENGTH / BOAT_HALF_LENGTH / BOAT_WIDTH_SCALE / AI_SEPARATE_DIST`.
 
 For the layered view, numeric formulas, module contracts, rendering and audio pipelines, AI planner details and test design, see [ARCHITECTURE.md](./ARCHITECTURE.md).

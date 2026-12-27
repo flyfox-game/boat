@@ -4,6 +4,7 @@
 
 纯 HTML + CSS + 原生 JavaScript 实现的 **3D 摩托艇竞速游戏**：十艘摩托艇在同一条起跑线上并排出发，在六条有左有右、非圆环的水上赛道中与九艘 AI 赛艇争夺冠军。按住加速键越久速度越快，最高冲上 **200 km/h**；左右方向键轻点一次只转一小步（约 2.6°），按住则缓慢持续转向。撞到赛道边缘或障碍物原地打圈等待 **2 秒**，撞到其他赛艇双方原地打圈等待 **4 秒**；碰撞瞬间赛艇会沿赛道弹开 **2 个车身（7.8 m）**，避免恢复后立刻二次碰撞，等待结束后艇首自动回正。艇身修长（宽度为常规的一半），十艘赛艇各有一枚专属 logo 徽章，出现在 3D 标签、导航小地图与结算名次表中。只要任意一方率先冲过终点，比赛立即结束。
 
+- **在线体验**：<https://boat.lucumt.info>（GitHub Pages 自定义域名；备用地址 <https://flyfox-game.github.io/boat/>），桌面与手机浏览器均可直接打开。
 - **本地直接打开即玩**：双击 `index.html` 即可在本地浏览器中运行；不需要安装 Node.js、npm、任何第三方包，也不需要联网或构建。
 - **项目仓库**：<https://github.com/flyfox-game/boat>（页面右上角的 GitHub 按钮直达仓库）。
 - **零依赖、离线可用**：没有第三方库、没有 CDN、没有外部图片或音频文件。3D 画面由 Canvas 2D 软件 3D 管线实时绘制，背景音乐、引擎声与全部音效由 Web Audio API 实时合成；仅内置两套开源字体（得意黑与 Barlow Condensed，已以 base64 内嵌到 `styles.css`）。
@@ -38,7 +39,9 @@
 
 ## 快速开始
 
-1. 在文件管理器中双击 **`index.html`**（或把它拖进浏览器窗口）即可运行，需保留同目录的 `styles.css` 与 `game.js`。推荐使用桌面版 Edge / Chrome；也可以使用任意静态文件服务器（如 `npx serve .`、`python -m http.server 8000`）。
+> **两种游玩方式**：双击 `index.html` 在本地直接打开使用，或访问 <https://boat.lucumt.info> 体验在线版。
+
+1. 在文件管理器中双击 **`index.html`**（或把它拖进浏览器窗口）即可运行，需保留同目录的 `styles.css` 与 `game.js`。推荐使用桌面版 Edge / Chrome；也可以直接访问在线版 <https://boat.lucumt.info>，或使用任意静态文件服务器（如 `npx serve .`、`python -m http.server 8000`）。
 2. 主菜单左侧展示玩法速览与本地档案入口，右侧「赛事设置」依次选择难度、赛道与比赛时限（默认 **5 分钟**，可调 1–15 分钟）。
 3. 点击「鸣笛出发」或按 `Enter` 开始。发令倒计时期间镜头拉远，展示十艘赛艇在起点线上并排待发；鸣笛后镜头平滑推近到追尾视角。
 4. 受浏览器自动播放策略限制，首次点击或按键后才会启动声音；右上角声音按钮会从「点击开声」变为「音乐 开」，之后背景音乐贯穿主菜单、比赛、暂停与结算界面。
@@ -78,7 +81,7 @@
 | 11 | 统计与分享历史记录 | `localStorage` 保存至多 60 条历史；「赛事档案」展示总场次、冠军数、胜率、最快夺冠、名次分布柱状图、近期战绩、各难度战绩与完整记录表；支持分享整份档案海报、单场战报海报、复制文案、保存 PNG 与系统分享 |
 | 12 | 3D 场景展示 | 自研 Canvas 2D 软件 3D 管线：透视投影、近平面裁剪、画家算法、双面光照、距离雾化、程序化摩托艇 / 道具 / 障碍 / 门架模型、粒子水花、软泡沫尾迹、发光精灵，以及带专属 logo 徽章并上下错开的 3D 标签 |
 | 13 | 仿照 `shooting` 添加中英文版设计文档与说明文档 | 本文件、`README.en.md`、`ARCHITECTURE.zh-CN.md`、`ARCHITECTURE.md`，并附 `docs/superpowers/` 设计说明与实现计划；目录结构、构建脚本、测试驱动与截图组织方式同样沿用 `shooting` |
-| 14 | 不能主动提交并推送代码 | 本项目未执行任何 `git init` / `commit` / `push` 操作，`boat/` 目录保持普通文件状态 |
+| 14 | 不能主动提交并推送代码 | 开发全程未主动执行任何 git 操作；仅在用户手工要求后提交并推送至 <https://github.com/flyfox-game/boat>（`main` 分支，线上版 <https://boat.lucumt.info>） |
 | 15 | 多种赛道 + 导航视图显示当前位置与剩余时间 | 三档难度共 6 条赛道；右上角导航面板绘制整条赛道、障碍点、四座门架、十艘赛艇的专属 logo 徽章（玩家带呼吸光环与朝向指针），并显示进度百分比、距终点米数、预计到达时间（`约 mm:ss`）与进度条 |
 | 16 | 上键加速、下键减速、左右转弯，并有对应灯光提示 | 键盘 `↑↓←→`（`WASD` 同义）与屏幕按键；底部「操作灯光」四个按键在按下时分别亮起绿 / 红 / 琥珀色高亮，同时 3D 赛艇船头绿光与推进器、船尾红灯、左右琥珀转向灯同步响应，HUD 提示栏实时说明灯光状态 |
 | 追加 | 十艘赛艇起跑线相同 | 全部赛艇在 `s = 0` 的同一条起跑线上横向一字排开（起跑位间距大于碰撞距离），发令倒计时镜头拉远完整展示 |
@@ -186,6 +189,8 @@ boat/
 ├── README.md / README.en.md       # 中英文说明文档
 ├── ARCHITECTURE.zh-CN.md / ARCHITECTURE.md  # 中英文架构设计文档
 ├── tidebreaker-game-page.png      # 主界面截图（README 首图）
+├── CNAME                          # GitHub Pages 自定义域名（boat.lucumt.info）
+├── .nojekyll                      # 跳过 Jekyll 处理，按原样发布静态文件
 ├── docs/superpowers/
 │   ├── specs/2026-12-27-tidebreaker-design.md  # 需求与设计取舍记录
 │   └── plans/2026-12-27-tidebreaker.md         # 实现与验证计划
@@ -215,6 +220,7 @@ boat/
 - **状态机**：`menu → countdown → playing ⇄ paused`，`playing → finished → countdown / menu`。
 - **主循环**：`requestAnimationFrame` → `game.frame(dt)`（主题过渡、状态模拟、镜头、引擎声）→ `game.render()`（天空、世界、赛艇、特效、发光、标签、速度线）→ `ui.syncHUD()`（名次、计时、速度、灯光、打圈提示、导航小地图）。
 - **源码合并**：`node tools/build.mjs` 仅用 Node 内置模块，把 `src/00-…` 到 `80-…` 按顺序包进一个 IIFE 生成 `game.js`，并将 `assets/fonts/` 中的 5 个 woff2 字体替换为 `data:font/woff2;base64,…` 生成 `styles.css`。运行游戏无需执行此脚本。
+- **在线访问与部署**：站点通过 GitHub Pages 的「分支部署」直接发布 `main` 分支根目录，不依赖自定义 GitHub Actions 工作流；根目录的 `CNAME` 指向自定义域名 `boat.lucumt.info`，`.nojekyll` 让页面按原始静态文件发布。线上地址为 <https://boat.lucumt.info>（备用 <https://flyfox-game.github.io/boat/>），推送到 `main` 后 GitHub 会自动重新构建并发布。
 - **调试接口**：控制台可通过 `window.__TIDE__` 访问 `game / audio / ui / renderer / effects / config / share`，以及 `getState()`、`getGeo(id)`、`getNavigationInfo()`、`startRaceNow(opts)`、`teleportBoat(id, s, lateral, yawOffset, speed)`、`forceSpin(id, cause)`、`setBoatSpeed(id, speed)`、`getBoatMesh(id)`、`logoSvgMarkup(id)`、`drawBoatLogo(...)`、`debugSimulate(seconds, input)`、`addTestRecord(rec)`、`getEventLog()` 等测试辅助方法；`config.physics` 暴露四个动态物理纯函数，`config` 同时暴露 `LOGOS / BOAT_LENGTH / BOAT_HALF_LENGTH / BOAT_WIDTH_SCALE / AI_SEPARATE_DIST` 等常量。
 
 详细的分层视图、数值公式、模块接口、渲染与音频管线、AI 规划与测试设计见 [ARCHITECTURE.zh-CN.md](./ARCHITECTURE.zh-CN.md)。

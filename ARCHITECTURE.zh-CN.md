@@ -2,6 +2,7 @@
 
 > 文档版本：1.1（2026-12-27）  
 > 对应代码：`index.html`、`styles.css`（构建产物，内嵌 5 个字体）、`game.js`（构建产物，由 `src/` 下 10 个脚本模块合并，约 6,289 行 / 272.5 KB）；开发源码位于 `src/`，构建脚本 `tools/build.mjs`，端到端测试 `tests/game.test.mjs`（13 组），浏览器驱动 `tests/cdp-harness.mjs`，截图脚本 `tools/screenshots.mjs`。  
+> 线上地址：<https://boat.lucumt.info>（GitHub Pages，备用 <https://flyfox-game.github.io/boat/>）  
 > 语言：简体中文 | [English](./ARCHITECTURE.md)
 
 ---
@@ -56,7 +57,7 @@
 | 11 | 历史记录统计与分享 | `60-game.js`（`loadRecords` / `saveRecords` / `finishRace`）、`65-share.js`（`computeHistoryStats`、`buildShareText`、`renderShareCard`）、`70-ui.js`（`openHistory`、`renderHistory`、`openShare`） | 09（6 条种子记录统计、面板、两步清空、脏数据、60 条上限）、10（海报、复制、PNG、系统分享） |
 | 12 | 3D 场景展示 | `20-render.js`、`30-models.js`、`40-world.js`、`50-effects.js`、`60-game.js`（`render`、`submitBoat`） | 01 / 02（渲染面片数与画面变化）、截图资产、13（无异常） |
 | 13 | 仿照 `shooting` 的中英文文档 | `README.md`、`README.en.md`、`ARCHITECTURE.zh-CN.md`、`ARCHITECTURE.md`、`docs/superpowers/` | 文档审阅与截图脚本 `tools/screenshots.mjs` |
-| 14 | 不主动提交 / 推送 | 无任何 git 操作 | — |
+| 14 | 不主动提交 / 推送 | 开发期间无任何 git 操作；仅在用户手工要求后提交并推送至 <https://github.com/flyfox-game/boat>（`main` 分支，线上版 <https://boat.lucumt.info>） | — |
 | 15 | 多种赛道 + 导航视图（当前位置、到终点时间） | `00-config.js`（6 条 `TRACKS`）、`70-ui.js`（`drawMinimap`、`drawTrackBase`、`syncHUD`）、`60-game.js`（`getNavigationInfo`） | 03（6 条不同赛道）、04（导航绘制、进度 / 剩余 / ETA、随位置变化） |
 | 16 | 方向键加速 / 减速 / 转向与灯光提示 | `70-ui.js`（`KEY_MAP`、`updateLights`、`.keylight` 指针事件、`syncHUD`）、`60-game.js`（`submitBoatEffects`、`boat.accelLit` 等） | 04：四方向键、`WASD`、灯光 `.is-on` / `aria-pressed`、3D `accelLit / brakeLit / turnLeftLit / turnRightLit`、HUD 提示、触控按钮（12） |
 | 追加 | 十艇同一起跑线 | `60-game.js`（`createBoats` 单排横向槽位）、`updateCamera`（倒计时拉远镜头） | 04：`raceDist = 0`、`s = 0`、横向间距 > `BOAT_COLLIDE_DIST`（1.2 m）、对称排布、镜头距离 > 20 |
@@ -653,7 +654,8 @@ eta       = remaining / max(6, speedMs)           // 秒，UI 显示为“约 mm
 - `node tools/build.mjs`：零依赖（仅 `node:fs`、`node:path`、`node:url`），合并 10 个脚本模块 → `game.js`；替换 5 个字体占位符 → `styles.css`。
 - 字体资源：`assets/fonts/SmileySans-Oblique.ttf.woff2`（约 1.1 MB，完整字库，保证海报与界面任意汉字不缺字）、`BarlowCondensed-500/600/700/800.woff2`、`LICENSE.txt`（OFL 1.1）。
 - `node tools/screenshots.mjs`：启动本机无头浏览器，按固定脚本生成 `assets/screenshots/` 下 10 张桌面截图（`menu-day / menu-night / countdown / race-day / race-night / race-volcano-night / result / share / share-poster / history`）与根目录 `tidebreaker-game-page.png`，并用 `debugSimulate` 驱动外置自动驾驶（候选走线评分避障避艇 + 纯追踪轻点方向 + 弯前收油）以 1/60 s 步长、仅通过方向键输入跑完一场真实的晨湾环线比赛（约 61.3 秒、0 次打转、极速 199 km/h 夺冠）以产出 `result.png / share.png / share-poster.png / history.png`；手机截图（`mobile*.png`）由测试 12 生成。
-- 交付目录不包含任何 `node_modules`、`package.json` 或构建缓存；未执行 git 初始化、提交或推送。
+- **在线访问**：站点由 GitHub Pages 的「分支部署」直接发布 `main` 分支根目录——根目录的 `CNAME` 指向自定义域名 `boat.lucumt.info`，`.nojekyll` 跳过 Jekyll 按原始静态文件发布，不使用任何自定义 Actions 工作流。线上地址为 <https://boat.lucumt.info>（备用 <https://flyfox-game.github.io/boat/>），推送到 `main` 后 GitHub 自动重新构建并发布。
+- 交付目录不包含任何 `node_modules`、`package.json` 或构建缓存；源码托管在 <https://github.com/flyfox-game/boat>（`main` 分支）。
 
 ---
 
