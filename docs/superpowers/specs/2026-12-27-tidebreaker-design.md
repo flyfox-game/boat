@@ -151,7 +151,7 @@
 
 ## 验收标准
 
-1. 双击 `index.html` 即可游玩，或访问线上版 <https://boat.lucumt.info>；全程零外部请求；顶栏 GitHub 按钮、分享文案与海报页脚均指向线上地址 <https://boat.lucumt.info>（源码仓库 <https://github.com/flyfox-game/boat> 记录在文档与 `config.GITHUB_URL` 中）。
+1. 双击 `index.html` 即可游玩，或访问线上版 <https://boat.lucumt.info>；全程零外部请求；顶栏「在线版」按钮（原 GitHub 按钮，沿用 `#githubLink` 标识）、分享文案与海报页脚均指向线上地址 <https://boat.lucumt.info>（源码仓库 <https://github.com/flyfox-game/boat> 记录在文档与 `config.GITHUB_URL` 中）。
 2. 昼夜切换、三档难度 × 六条非圆环左右弯赛道、可调时限（默认 5 分钟）、导航视图（位置 / 剩余距离 / ETA）、四向灯光提示均可用。
 3. 轻点方向键只转一小步（约 2.6°）；按住只缓慢回转；六条赛道均同时存在左弯与右弯。
 4. 撞边 / 障碍原地打圈 2 秒，撞艇双方打圈 4 秒；碰撞后弹开 ≥ 2 个车身（7.8 m）；等待期间位置冻结；结束后艇首自动回正且不会立刻重撞。

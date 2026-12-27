@@ -53,8 +53,8 @@
 | 6 | 撞边 / 障碍打圈 2 秒，撞艇打圈 4 秒 | `60-game.js`（`stepBoatPhysics` 边缘判定、`resolveCollisions`、`knockBackFromObstacle`、`separateBoatsAlongTrack`、`triggerSpin`） | 06：2.0 / 4.0 秒、原地冻结、旋转、防重复计数、**2 个车身弹开**、自动回正、保护期、UI / 音效 |
 | 7 | 任意一方到达终点即结束 | `60-game.js`（`checkFinish`、`finishRace`） | 08：玩家冠军、AI 冠军（玩家第 2）、时限到按进度 |
 | 9 | 全程背景音乐 | `10-audio.js`（`MUSIC_SCORES`、`_scheduler`、`_scheduleStep`、`_applyMusicGain`）、`60-game.js`（`_setState`、`pause`、`resume`） | 04（调度推进、电平等）、11（菜单 / 倒计时 / 比赛 / 暂停 / 结算持续调度、暂停压低、静音调度继续） |
-| 10 | 页面上要有 GitHub 按钮链接（现指向线上地址） | `index.html`（`#githubLink`） | 01：`href = https://boat.lucumt.info`、target / rel / aria-label / title / 可见性 |
-| 追加 | 顶栏按钮、分享文案与海报使用线上地址 | `00-config.js`（`SITE_URL`）、`index.html`（`#githubLink`、分享说明）、`65-share.js`（`buildShareText`、`drawPosterFooter`） | 01：按钮 `href` 与 `aria-label` / `title` 为 `boat.lucumt.info`；09 / 10：单场、档案分享文案均含 `https://boat.lucumt.info` 且不含 `github.com` |
+| 10 | 页面上要有链接按钮（原 GitHub 按钮，现为「在线版」按钮） | `index.html`（`#githubLink`） | 01：按钮文字「在线版」、`href = https://boat.lucumt.info`、target / rel / aria-label / title / 可见性 |
+| 追加 | 顶栏「在线版」按钮、分享文案与海报使用线上地址 | `00-config.js`（`SITE_URL`）、`index.html`（`#githubLink`、分享说明）、`65-share.js`（`buildShareText`、`drawPosterFooter`） | 01：按钮文字为「在线版」，`href` 与 `aria-label` / `title` 为 `boat.lucumt.info`；09 / 10：单场、档案分享文案均含 `https://boat.lucumt.info` 且不含 `github.com` |
 | 11 | 历史记录统计与分享 | `60-game.js`（`loadRecords` / `saveRecords` / `finishRace`）、`65-share.js`（`computeHistoryStats`、`buildShareText`、`renderShareCard`）、`70-ui.js`（`openHistory`、`renderHistory`、`openShare`） | 09（6 条种子记录统计、面板、两步清空、脏数据、60 条上限）、10（海报、复制、PNG、系统分享） |
 | 12 | 3D 场景展示 | `20-render.js`、`30-models.js`、`40-world.js`、`50-effects.js`、`60-game.js`（`render`、`submitBoat`） | 01 / 02（渲染面片数与画面变化）、截图资产、13（无异常） |
 | 13 | 仿照 `shooting` 的中英文文档 | `README.md`、`README.en.md`、`ARCHITECTURE.zh-CN.md`、`ARCHITECTURE.md`、`docs/superpowers/` | 文档审阅与截图脚本 `tools/screenshots.mjs` |
@@ -214,7 +214,7 @@ UI.syncHUD()（主循环每帧调用）
 | `AI_SEPARATE_DIST` | 1.55 m | AI–AI 柔性分离目标间距 |
 | `LOGOS` | 10 套 `{ key, ink, paths[] }` | 每艘赛艇的专属矢量 logo 与墨色 |
 | `GITHUB_URL` | `https://github.com/flyfox-game/boat` | 源码仓库地址：文档与调试接口中的仓库常量（页面按钮已改为指向 `SITE_URL`） |
-| `SITE_URL` | `https://boat.lucumt.info` | 线上地址：顶栏 GitHub 按钮的 `href`、分享文案末行与战报 / 档案海报页脚（显示为 `SITE_URL.replace('https://', '')`） |
+| `SITE_URL` | `https://boat.lucumt.info` | 线上地址：顶栏「在线版」按钮（`#githubLink`）的 `href`、分享文案末行与战报 / 档案海报页脚（显示为 `SITE_URL.replace('https://', '')`） |
 
 ### 3.2 动态物理与纯函数
 
@@ -578,7 +578,7 @@ eta       = remaining / max(6, speedMs)           // 秒，UI 显示为“约 mm
 | 区域 | 关键节点 | 说明 |
 | --- | --- | --- |
 | 舞台 | `#scene`、`.scene-vignette`、`#speedVignette`、`#flashLayer` | 全屏 Canvas、菜单 / 比赛双套渐晕、高速速度晕影、碰撞 / 胜利闪光 |
-| 顶栏 `.topbar` | `#brandHome`、`#themeDay/#themeNight`、`#soundBtn`、`#historyBtn`、`#pauseBtn`、`#githubLink` | 固定顶部；比赛中显示暂停按钮；移动端隐藏文字仅保留图标与 GitHub 按钮；`#githubLink` 文字与图标仍为 GitHub，`href` 指向线上地址 <https://boat.lucumt.info> |
+| 顶栏 `.topbar` | `#brandHome`、`#themeDay/#themeNight`、`#soundBtn`、`#historyBtn`、`#pauseBtn`、`#githubLink` | 固定顶部；比赛中显示暂停按钮；`#githubLink` 现为「在线版」按钮（地球图标 + 文字「在线版」，沿用原 id / `.github-link` 样式），`href` 指向线上地址 <https://boat.lucumt.info>；移动端保留按钮文字 |
 | 主菜单 `#menuScreen` | `.hero`（大标题、玩法速览、`#menuRecord`）、`.setup-panel`（`#diffRow`、`#trackRow`、`#duration*`、`#startBtn`） | 桌面双栏（左标题 / 右设置面板），≤ 980px 纵向堆叠并可滚动 |
 | HUD `#hud` | `.hud-tl`（名次 / 赛道）、`.hud-tc`（计时）、`.hud-nav`（`#navCanvas` 与三项读数）、`.hud-bl`（速度盘）、`.hud-bc`（`#lightpad` 四键）、`.hud-br`（观察员提示与按键提示）、`#wrongWay`、`#spinBanner`、`#raceToasts` | 发令 / 比赛 / 暂停时可见；`aria-hidden` 随状态切换 |
 | 倒计时 `#countdownOverlay` | `#countdownTrack`、`#countdownNum`、`#countdownLabel` | 3 → 2 → 1 → GO!，`GO!` 停留 0.82 s；移动端隐藏顶部赛道胶囊以免遮挡 |
@@ -614,7 +614,7 @@ eta       = remaining / max(6, speedMs)           // 秒，UI 显示为“约 mm
 - 断点：1240 / 980 / 800 / 560 px 以及 `(max-height: 800px) and (min-width: 981px)` 短屏适配：
   - ≤ 980px：主菜单纵向堆叠滚动，设置面板最大宽度 640px；
   - ≤ 800px：HUD 重排——计时左上、导航右上、名次 / 赛道在计时下方、速度盘左下、灯光面板右下，观察员提示隐藏，倒计时顶部赛道胶囊隐藏，打圈横幅移到底部；
-  - ≤ 560px：顶栏隐藏品牌文字与按钮文字（保留图标、GitHub 链接与 `aria-label`），主菜单四项数据改为 4 列网格。
+  - ≤ 560px：顶栏隐藏品牌文字与按钮文字（保留图标、在线版链接与 `aria-label`），主菜单四项数据改为 4 列网格。
 - 支持 `prefers-reduced-motion`：动画时长压缩到 0.001 ms；按钮与链接统一 `:focus-visible` 2 px 青色描边。
 
 ---
