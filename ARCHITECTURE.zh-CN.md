@@ -53,7 +53,7 @@
 | 6 | 撞边 / 障碍打圈 2 秒，撞艇打圈 4 秒 | `60-game.js`（`stepBoatPhysics` 边缘判定、`resolveCollisions`、`knockBackFromObstacle`、`separateBoatsAlongTrack`、`triggerSpin`） | 06：2.0 / 4.0 秒、原地冻结、旋转、防重复计数、**2 个车身弹开**、自动回正、保护期、UI / 音效 |
 | 7 | 任意一方到达终点即结束 | `60-game.js`（`checkFinish`、`finishRace`） | 08：玩家冠军、AI 冠军（玩家第 2）、时限到按进度 |
 | 9 | 全程背景音乐 | `10-audio.js`（`MUSIC_SCORES`、`_scheduler`、`_scheduleStep`、`_applyMusicGain`）、`60-game.js`（`_setState`、`pause`、`resume`） | 04（调度推进、电平等）、11（菜单 / 倒计时 / 比赛 / 暂停 / 结算持续调度、暂停压低、静音调度继续） |
-| 10 | 页面提供线上版入口按钮 | `index.html`（`#githubLink`） | 01：GitHub 图标（仅图标、无文字）、`href = https://boat.lucumt.info`、target / rel / aria-label / title / 可见性 |
+| 10 | GitHub 链接指向 `flyfox-game/boat` | `index.html`（`#githubLink`）、`00-config.js`（`GITHUB_URL`） | 01：GitHub 图标（仅图标、无文字）、`href = https://github.com/flyfox-game/boat`、target / rel / aria-label / title / 可见性 |
 | 追加 | 分享文案与海报使用线上地址 | `00-config.js`（`SITE_URL`）、`65-share.js`（`buildShareText`、`drawPosterFooter`）、`index.html`（分享说明） | 09 / 10：单场、档案分享文案均含 `https://boat.lucumt.info` 且不含 `github.com` |
 | 11 | 历史记录统计与分享 | `60-game.js`（`loadRecords` / `saveRecords` / `finishRace`）、`65-share.js`（`computeHistoryStats`、`buildShareText`、`renderShareCard`）、`70-ui.js`（`openHistory`、`renderHistory`、`openShare`） | 09（6 条种子记录统计、面板、两步清空、脏数据、60 条上限）、10（海报、复制、PNG、系统分享） |
 | 12 | 3D 场景展示 | `20-render.js`、`30-models.js`、`40-world.js`、`50-effects.js`、`60-game.js`（`render`、`submitBoat`） | 01 / 02（渲染面片数与画面变化）、截图资产、13（无异常） |
@@ -213,8 +213,8 @@ UI.syncHUD()（主循环每帧调用）
 | `BOAT_WIDTH_SCALE` | 0.5 | 建模入口的横向缩放系数：所有摩托艇宽度缩短一半 |
 | `AI_SEPARATE_DIST` | 1.55 m | AI–AI 柔性分离目标间距 |
 | `LOGOS` | 10 套 `{ key, ink, paths[] }` | 每艘赛艇的专属矢量 logo 与墨色 |
-| `GITHUB_URL` | `https://github.com/flyfox-game/boat` | 源码仓库地址：文档与调试接口中的仓库常量（页面按钮已改为指向 `SITE_URL`） |
-| `SITE_URL` | `https://boat.lucumt.info` | 线上地址：顶栏 GitHub 图标按钮（`#githubLink`）的 `href`、分享文案末行与战报 / 档案海报页脚（显示为 `SITE_URL.replace('https://', '')`） |
+| `GITHUB_URL` | `https://github.com/flyfox-game/boat` | 顶栏 GitHub 图标按钮的 `href`、文档与调试接口中的仓库地址 |
+| `SITE_URL` | `https://boat.lucumt.info` | 线上地址：分享文案末行与战报 / 档案海报页脚（显示为 `SITE_URL.replace('https://', '')`） |
 
 ### 3.2 动态物理与纯函数
 
@@ -578,7 +578,7 @@ eta       = remaining / max(6, speedMs)           // 秒，UI 显示为“约 mm
 | 区域 | 关键节点 | 说明 |
 | --- | --- | --- |
 | 舞台 | `#scene`、`.scene-vignette`、`#speedVignette`、`#flashLayer` | 全屏 Canvas、菜单 / 比赛双套渐晕、高速速度晕影、碰撞 / 胜利闪光 |
-| 顶栏 `.topbar` | `#brandHome`、`#themeDay/#themeNight`、`#soundBtn`、`#historyBtn`、`#pauseBtn`、`#githubLink` | 固定顶部；比赛中显示暂停按钮；`#githubLink` 为 GitHub 图标按钮（仅图标、无文字），指向线上版 <https://boat.lucumt.info> |
+| 顶栏 `.topbar` | `#brandHome`、`#themeDay/#themeNight`、`#soundBtn`、`#historyBtn`、`#pauseBtn`、`#githubLink` | 固定顶部；比赛中显示暂停按钮；`#githubLink` 为 GitHub 图标按钮（仅图标、无文字），指向源码仓库 <https://github.com/flyfox-game/boat> |
 | 主菜单 `#menuScreen` | `.hero`（大标题、玩法速览、`#menuRecord`）、`.setup-panel`（`#diffRow`、`#trackRow`、`#duration*`、`#startBtn`） | 桌面双栏（左标题 / 右设置面板），≤ 980px 纵向堆叠并可滚动 |
 | HUD `#hud` | `.hud-tl`（名次 / 赛道）、`.hud-tc`（计时）、`.hud-nav`（`#navCanvas` 与三项读数）、`.hud-bl`（速度盘）、`.hud-bc`（`#lightpad` 四键）、`.hud-br`（观察员提示与按键提示）、`#wrongWay`、`#spinBanner`、`#raceToasts` | 发令 / 比赛 / 暂停时可见；`aria-hidden` 随状态切换 |
 | 倒计时 `#countdownOverlay` | `#countdownTrack`、`#countdownNum`、`#countdownLabel` | 3 → 2 → 1 → GO!，`GO!` 停留 0.82 s；移动端隐藏顶部赛道胶囊以免遮挡 |

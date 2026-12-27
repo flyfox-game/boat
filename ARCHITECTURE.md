@@ -53,7 +53,7 @@ A **3D jetski racing game** built with pure HTML, CSS and vanilla JavaScript tha
 | 6 | Edge / obstacle spin 2 s, boat collision spin 4 s | `60-game.js` (edge check in `stepBoatPhysics`, `resolveCollisions`, `knockBackFromObstacle`, `separateBoatsAlongTrack`, `triggerSpin`) | 06: 2.0 / 4.0 s, frozen in place, rotation, no double counting, **two-length knock-back**, auto-realign, grace period, UI / SFX |
 | 7 | Any boat reaching the finish ends the race | `60-game.js` (`checkFinish`, `finishRace`) | 08: player champion, AI champion (player 2nd), timeout standings by progress |
 | 9 | Background music throughout | `10-audio.js` (`MUSIC_SCORES`, `_scheduler`, `_scheduleStep`, `_applyMusicGain`), `60-game.js` (`_setState`, `pause`, `resume`) | 04 (scheduler advancing, levels), 11 (menu / countdown / race / pause / result scheduling, pause ducking, scheduling while muted) |
-| 10 | An online-version entry button on the page | `index.html` (`#githubLink`) | 01: GitHub icon only (no text), `href = https://boat.lucumt.info`, target / rel / aria-label / title / visibility |
+| 10 | GitHub link to `flyfox-game/boat` | `index.html` (`#githubLink`), `00-config.js` (`GITHUB_URL`) | 01: GitHub icon only (no text), `href = https://github.com/flyfox-game/boat`, target / rel / aria-label / title / visibility |
 | Added | Share text and posters use the online address | `00-config.js` (`SITE_URL`), `65-share.js` (`buildShareText`, `drawPosterFooter`), `index.html` (share note) | 09 / 10: single-race and archive share texts contain `https://boat.lucumt.info` and no `github.com` |
 | 11 | History statistics and sharing | `60-game.js` (`loadRecords` / `saveRecords` / `finishRace`), `65-share.js` (`computeHistoryStats`, `buildShareText`, `renderShareCard`), `70-ui.js` (`openHistory`, `renderHistory`, `openShare`) | 09 (six seeded records, panel, two-step clear, dirty data, 60 cap), 10 (posters, copy, PNG, system share) |
 | 12 | 3D scene presentation | `20-render.js`, `30-models.js`, `40-world.js`, `50-effects.js`, `60-game.js` (`render`, `submitBoat`) | 01 / 02 (face counts and image change), screenshots, 13 (no errors) |
@@ -214,8 +214,8 @@ Dependencies are one-way: `80 → 70 → 60 → 40/30/20 → 00`; `10` and `65` 
 | `BOAT_WIDTH_SCALE` | 0.5 | Lateral scale applied inside the mesh builder: every jetski is half as wide |
 | `AI_SEPARATE_DIST` | 1.55 m | Target spacing for AI–AI soft separation |
 | `LOGOS` | 10 × `{ key, ink, paths[] }` | Unique vector logo and ink colour per boat |
-| `GITHUB_URL` | `https://github.com/flyfox-game/boat` | Repository address: a constant for docs and the debug API (the page button now points to `SITE_URL`) |
-| `SITE_URL` | `https://boat.lucumt.info` | Online address: the `href` of the top-bar GitHub icon button (`#githubLink`), the last line of share texts, and the race / archive poster footer (shown as `SITE_URL.replace('https://', '')`) |
+| `GITHUB_URL` | `https://github.com/flyfox-game/boat` | `href` of the top-bar GitHub icon button, repository address in docs and the debug API |
+| `SITE_URL` | `https://boat.lucumt.info` | Online address: the last line of share texts, and the race / archive poster footer (shown as `SITE_URL.replace('https://', '')`) |
 
 ### 3.2 Dynamic Physics and Pure Functions
 
@@ -579,7 +579,7 @@ eta       = remaining / max(6, speedMs)           // seconds, shown as “约 mm
 | Region | Key nodes | Notes |
 | --- | --- | --- |
 | Stage | `#scene`, `.scene-vignette`, `#speedVignette`, `#flashLayer` | Full-screen canvas, menu / race vignettes, high-speed vignette, crash / win flash |
-| Top bar `.topbar` | `#brandHome`, `#themeDay/#themeNight`, `#soundBtn`, `#historyBtn`, `#pauseBtn`, `#githubLink` | Fixed top; pause button shown during races; `#githubLink` is a GitHub icon-only button (no text) pointing to <https://boat.lucumt.info> |
+| Top bar `.topbar` | `#brandHome`, `#themeDay/#themeNight`, `#soundBtn`, `#historyBtn`, `#pauseBtn`, `#githubLink` | Fixed top; pause button shown during races; `#githubLink` is a GitHub icon-only button (no text) pointing to the repository <https://github.com/flyfox-game/boat> |
 | Menu `#menuScreen` | `.hero` (title, lead, `#menuRecord`), `.setup-panel` (`#diffRow`, `#trackRow`, `#duration*`, `#startBtn`) | Two columns on desktop, stacked and scrollable at ≤ 980 px |
 | HUD `#hud` | `.hud-tl` (rank / circuit), `.hud-tc` (timer), `.hud-nav` (`#navCanvas` + three readouts), `.hud-bl` (speedometer), `.hud-bc` (`#lightpad` four keys), `.hud-br` (spotter and key hints), `#wrongWay`, `#spinBanner`, `#raceToasts` | Visible during countdown / race / pause; `aria-hidden` follows state |
 | Countdown `#countdownOverlay` | `#countdownTrack`, `#countdownNum`, `#countdownLabel` | 3 → 2 → 1 → GO! (GO stays 0.82 s); the track pill hides on mobile |

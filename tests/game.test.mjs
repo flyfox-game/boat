@@ -96,9 +96,9 @@ after(async () => {
 });
 
 /* ==========================================================================
-   1. 离线加载、零外部依赖、顶栏图标链接与默认配置
+   1. 离线加载、零外部依赖、GitHub 图标链接与默认配置
    ========================================================================== */
-test('01 离线加载、零外部依赖、顶栏图标链接与默认配置', async () => {
+test('01 离线加载、零外部依赖、GitHub 图标链接与默认配置', async () => {
   await reset();
   const info = await b.evaluate(`(() => {
     const gh = document.getElementById('githubLink');
@@ -124,15 +124,15 @@ test('01 离线加载、零外部依赖、顶栏图标链接与默认配置', as
   assert.match(info.title, /逐浪/);
   assert.equal(info.hasApp, true);
   assert.equal(info.state, 'menu');
-  assert.match(info.ghHref, /^https:\/\/boat\.lucumt\.info\/?$/, '顶栏图标按钮链接应指向线上地址，实际 ' + info.ghHref);
+  assert.match(info.ghHref, /^https:\/\/github\.com\/flyfox-game\/boat\/?$/, '顶栏 GitHub 图标按钮链接应指向仓库地址，实际 ' + info.ghHref);
   assert.equal(info.ghTarget, '_blank');
   assert.match(info.ghRel, /noopener/);
   assert.match(info.ghRel, /noreferrer/);
   assert.equal(info.ghText, '', '顶栏按钮只保留 GitHub 图标，不显示文字');
   assert.equal(info.ghHasIcon, true, '顶栏按钮应保留 GitHub 图标');
   assert.equal(info.ghVisible, true);
-  assert.match(info.ghAria, /boat\.lucumt\.info/);
-  assert.match(info.ghTitle, /boat\.lucumt\.info/);
+  assert.match(info.ghAria, /flyfox-game\/boat/);
+  assert.match(info.ghTitle, /flyfox-game\/boat/);
   assert.deepEqual(info.scripts, ['game.js']);
   assert.deepEqual(info.links, ['styles.css']);
   assert.deepEqual(info.extResources, []);
@@ -1862,7 +1862,7 @@ test('12 手机竖屏布局、触控方向灯按钮与截图', async () => {
   assert.ok(menu.docSW <= 390, '页面不可横向溢出，scrollWidth=' + menu.docSW);
   assert.ok(menu.bodySW <= 390);
   assert.ok(menu.scrollW <= menu.clientW + 1, '主菜单不可横向滚动');
-  assert.ok(menu.gh && menu.gh.l >= 0 && menu.gh.r <= 390, '顶栏图标按钮应完整显示在顶栏内');
+  assert.ok(menu.gh && menu.gh.l >= 0 && menu.gh.r <= 390, 'GitHub 图标按钮应完整显示在顶栏内');
   assert.ok(menu.topbar.r <= 390);
   assert.ok(menu.panel.l >= 0 && menu.panel.r <= 390 && menu.panel.w >= 340, '设置面板应适配 390px 宽度');
   assert.ok(menu.start.w >= 300);
