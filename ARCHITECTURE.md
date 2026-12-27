@@ -53,7 +53,8 @@ A **3D jetski racing game** built with pure HTML, CSS and vanilla JavaScript tha
 | 6 | Edge / obstacle spin 2 s, boat collision spin 4 s | `60-game.js` (edge check in `stepBoatPhysics`, `resolveCollisions`, `knockBackFromObstacle`, `separateBoatsAlongTrack`, `triggerSpin`) | 06: 2.0 / 4.0 s, frozen in place, rotation, no double counting, **two-length knock-back**, auto-realign, grace period, UI / SFX |
 | 7 | Any boat reaching the finish ends the race | `60-game.js` (`checkFinish`, `finishRace`) | 08: player champion, AI champion (player 2nd), timeout standings by progress |
 | 9 | Background music throughout | `10-audio.js` (`MUSIC_SCORES`, `_scheduler`, `_scheduleStep`, `_applyMusicGain`), `60-game.js` (`_setState`, `pause`, `resume`) | 04 (scheduler advancing, levels), 11 (menu / countdown / race / pause / result scheduling, pause ducking, scheduling while muted) |
-| 10 | GitHub link to `flyfox-game/boat` | `index.html` (`#githubLink`), `00-config.js` (`GITHUB_URL`), `65-share.js` | 01: href / target / rel / aria-label / visibility; 10: URL in share text and poster |
+| 10 | GitHub link to `flyfox-game/boat` | `index.html` (`#githubLink`), `00-config.js` (`GITHUB_URL`) | 01: href / target / rel / aria-label / visibility |
+| Added | Share text and posters use the online address | `00-config.js` (`SITE_URL`), `65-share.js` (`buildShareText`, `drawPosterFooter`), `index.html` (share note) | 09 / 10: single-race and archive share texts contain `https://boat.lucumt.info` and no `github.com`; 01: the top-bar GitHub link still points to the repository |
 | 11 | History statistics and sharing | `60-game.js` (`loadRecords` / `saveRecords` / `finishRace`), `65-share.js` (`computeHistoryStats`, `buildShareText`, `renderShareCard`), `70-ui.js` (`openHistory`, `renderHistory`, `openShare`) | 09 (six seeded records, panel, two-step clear, dirty data, 60 cap), 10 (posters, copy, PNG, system share) |
 | 12 | 3D scene presentation | `20-render.js`, `30-models.js`, `40-world.js`, `50-effects.js`, `60-game.js` (`render`, `submitBoat`) | 01 / 02 (face counts and image change), screenshots, 13 (no errors) |
 | 13 | Bilingual docs modelled on `shooting` | `README.md`, `README.en.md`, `ARCHITECTURE.zh-CN.md`, `ARCHITECTURE.md`, `docs/superpowers/` | Document review and `tools/screenshots.mjs` |
@@ -213,7 +214,8 @@ Dependencies are one-way: `80 → 70 → 60 → 40/30/20 → 00`; `10` and `65` 
 | `BOAT_WIDTH_SCALE` | 0.5 | Lateral scale applied inside the mesh builder: every jetski is half as wide |
 | `AI_SEPARATE_DIST` | 1.55 m | Target spacing for AI–AI soft separation |
 | `LOGOS` | 10 × `{ key, ink, paths[] }` | Unique vector logo and ink colour per boat |
-| `GITHUB_URL` | `https://github.com/flyfox-game/boat` | Top-bar link, share text and poster URL |
+| `GITHUB_URL` | `https://github.com/flyfox-game/boat` | Top-bar GitHub button, page `aria-label` and repository address in docs |
+| `SITE_URL` | `https://boat.lucumt.info` | Online play address: shown as `SITE_URL.replace('https://', '')` at the end of share texts and in the race / archive poster footer |
 
 ### 3.2 Dynamic Physics and Pure Functions
 

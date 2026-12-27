@@ -75,7 +75,7 @@ function buildShareText(payload) {
     for (let r = 1; r <= BOAT_COUNT; r++) if (st.rankCounts[r]) distLine.push(`P${r}×${st.rankCounts[r]}`);
     if (distLine.length) lines.push(`名次分布：${distLine.join(' ')}`);
     if (st.recent.length) lines.push(`最近战绩：${st.recent.map((x) => `P${x.rank}`).join(' → ')}`);
-    lines.push(`3D 摩托艇竞速 · ${GITHUB_URL}`);
+    lines.push(`3D 摩托艇竞速 · ${SITE_URL}`);
     return lines.join('\n');
   }
   const r = payload.record;
@@ -96,7 +96,7 @@ function buildShareText(payload) {
   lines.push(`${trackNameFor(r)} · ${DIFFICULTIES[r.difficulty] ? DIFFICULTIES[r.difficulty].labelZh : r.difficulty}难度 · 时限 ${formatDurationLabel(r.durationSec)} · 10 艇同场`);
   lines.push(`极速 ${r.topSpeed} km/h · 均速 ${r.avgSpeed} km/h · 里程 ${(r.distance / 1000).toFixed(2)} km · 原地打转 ${r.spins} 次`);
   if (st && st.total > 0) lines.push(`历史战绩：共 ${st.total} 场 · 冠军 ${st.wins} 次 · 胜率 ${st.winRate}%`);
-  lines.push(`${SHARE_HASHTAG} ${GITHUB_URL}`);
+  lines.push(`${SHARE_HASHTAG} ${SITE_URL}`);
   return lines.join('\n');
 }
 
@@ -319,7 +319,7 @@ function drawPosterFooter(ctx, pal) {
   ctx.textAlign = 'left';
   ctx.fillStyle = pal.muted;
   ctx.font = fontStr(600, 27, 'num');
-  ctx.fillText(GITHUB_URL.replace('https://', ''), x, POSTER_H - 50);
+  ctx.fillText(SITE_URL.replace('https://', ''), x, POSTER_H - 50);
   ctx.textAlign = 'right';
   ctx.font = fontStr(600, 24, 'num');
   if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';

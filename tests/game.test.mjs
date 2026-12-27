@@ -1388,7 +1388,8 @@ test('09 历史记录与统计：持久化、统计面板、分享入口、两�
   assert.match(rowShare.text, /冠军冲线/);
   assert.match(rowShare.text, /晨湾环线/);
   assert.match(rowShare.text, /01:01\.4/);
-  assert.match(rowShare.text, /https:\/\/github\.com\/flyfox-game\/boat/);
+  assert.match(rowShare.text, /https:\/\/boat\.lucumt\.info/);
+  assert.ok(!rowShare.text.includes('github.com'), '分享文案应使用线上地址而不是仓库地址');
   assert.ok(rowShare.data.length > 40000, '历史单条分享海报应有完整绘制（无快照时使用兜底场景）');
   await key('Escape');
   await delay(80);
@@ -1411,7 +1412,8 @@ test('09 历史记录与统计：持久化、统计面板、分享入口、两�
   assert.match(archiveShare.text, /最快夺冠：01:01\.4/);
   assert.match(archiveShare.text, /名次分布：P1×2 P2×1 P3×1 P5×1 P7×1/);
   assert.match(archiveShare.text, /最近战绩：P1 → P7 → P1 → P3 → P2 → P5/);
-  assert.match(archiveShare.text, /https:\/\/github\.com\/flyfox-game\/boat/);
+  assert.match(archiveShare.text, /https:\/\/boat\.lucumt\.info/);
+  assert.ok(!archiveShare.text.includes('github.com'), '档案分享文案应使用线上地址');
   assert.match(archiveShare.file, /^tidebreaker-archive-\d{8}\.png$/);
   assert.ok(archiveShare.blob > 30000);
   assert.notEqual(archiveShare.data, rowShare.data, '档案海报与单场战报应不同');
@@ -1550,7 +1552,10 @@ test('10 分享战绩：海报绘制、文案、复制、保存 PNG、系统分�
   assert.match(text, /晨湾环线 · 简单难度 · 时限 05:00 · 10 艇同场/);
   assert.match(text, /极速 \d+ km\/h · 均速 \d+ km\/h · 里程 \d+\.\d+ km · 原地打转 0 次/);
   assert.match(text, /历史战绩：共 2 场 · 冠军 1 次 · 胜率 50%/);
-  assert.match(text, /#Tidebreaker #逐浪 https:\/\/github\.com\/flyfox-game\/boat/);
+  assert.match(text, /#Tidebreaker #逐浪 https:\/\/boat\.lucumt\.info/);
+  assert.ok(!text.includes('github.com'), '单场分享文案应使用线上地址而不是仓库地址');
+  assert.equal(await evalJs(`__TIDE__.config.SITE_URL`), 'https://boat.lucumt.info');
+  assert.equal(await evalJs(`__TIDE__.config.GITHUB_URL`), 'https://github.com/flyfox-game/boat');
   assert.match(share.fileName, /^tidebreaker-sunrise-cove-P1-\d{8}\.png$/);
 
   // 复制文案：Clipboard API 路径

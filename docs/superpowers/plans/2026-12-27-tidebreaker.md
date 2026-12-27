@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - 零第三方依赖、零外部资源请求，`file://` 离线直接运行必须可用。
-- 仓库地址固定为 `https://github.com/flyfox-game/boat`；页面、文案与海报一致。
+- 仓库地址固定为 `https://github.com/flyfox-game/boat`（页面顶栏 GitHub 按钮）；线上地址固定为 `https://boat.lucumt.info`（`SITE_URL`，分享文案与海报页脚使用）。
 - 源码改动位于 `src/` 与 `index.html`；每次改动后运行 `node tools/build.mjs` 生成 `game.js` / `styles.css`，再运行 `node --test tests/game.test.mjs`。
 - 用户偏好（优先于技能默认）：**不执行 git init / commit / push**，各任务以“构建 + 测试通过”收尾。
 - 画面、模型、音乐、音效、海报均由原生 API 实时生成，不新增图片或音频素材。
@@ -53,7 +53,7 @@
 - Create: `src/00-config.js`、`tools/build.mjs`
 
 **Interfaces:**
-- Produces：`GITHUB_URL`、`DEFAULT_DURATION = 300`、`DURATION_MIN/MAX/STEP`、`SPIN`、`BOAT_COUNT`、`MAX_RECORDS`、`MAX_SPEED_KMH = 200`、`BOAT_RADIUS`、`BOAT_COLLIDE_DIST`、`BOAT_LENGTH`、`BOAT_HALF_LENGTH`、`BOAT_WIDTH_SCALE`、`AI_SEPARATE_DIST`、`PLAYER_PHYS`、`calcAccel / calcBrakeDecel / calcCoastDrag / calcTurnFactor`、`DIFFICULTIES`、`TRACKS`（6 条）、`BIOMES`、`THEMES`、`LIVERIES`、`LOGOS`、`logoSvgMarkup`、`formatDurationLabel`、`makeRng` 等。
+- Produces：`GITHUB_URL`、`SITE_URL`（`https://boat.lucumt.info`，分享文案与海报页脚使用）、`DEFAULT_DURATION = 300`、`DURATION_MIN/MAX/STEP`、`SPIN`、`BOAT_COUNT`、`MAX_RECORDS`、`MAX_SPEED_KMH = 200`、`BOAT_RADIUS`、`BOAT_COLLIDE_DIST`、`BOAT_LENGTH`、`BOAT_HALF_LENGTH`、`BOAT_WIDTH_SCALE`、`AI_SEPARATE_DIST`、`PLAYER_PHYS`、`calcAccel / calcBrakeDecel / calcCoastDrag / calcTurnFactor`、`DIFFICULTIES`、`TRACKS`（6 条）、`BIOMES`、`THEMES`、`LIVERIES`、`LOGOS`、`logoSvgMarkup`、`formatDurationLabel`、`makeRng` 等。
 
 - [x] 定义三档难度 `aiTop / aiLatAccel / aiWobble` 与六条 4–5 瓣极坐标赛道；半宽 22 / 21.5 / 18.5 / 18 / 15.5 / 15 m。
 - [x] 定义动态物理：油门斜坡 `accelHold`、随速度衰减的加速度、随速度增强的制动与二次水阻，极速 200 km/h。
@@ -179,5 +179,6 @@
 - [x] `node tools/build.mjs` → `game.js` 272.5 KB（10 个模块）、`styles.css` 1,673.3 KB。
 - [x] `node --check game.js` 通过。
 - [x] `node --test tests/game.test.mjs` 13/13 通过。
+- [x] 分享文案末行与战报 / 档案海报页脚地址由仓库地址改为线上地址 `https://boat.lucumt.info`，并重新生成 `share.png` / `share-poster.png` 等截图。
 - [x] `node tools/screenshots.mjs` 无错误输出，截图与海报已更新。
 - [x] 应用户要求提交并推送至 <https://github.com/flyfox-game/boat>（`main` 分支，提交者为 `lucumt`），GitHub Pages 已发布线上版 <https://boat.lucumt.info>。

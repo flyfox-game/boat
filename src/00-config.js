@@ -5,6 +5,8 @@
 const GAME_NAME_ZH = '逐浪';
 const GAME_NAME_EN = 'TIDEBREAKER';
 const GITHUB_URL = 'https://github.com/flyfox-game/boat';
+// 在线游玩地址（GitHub Pages 自定义域名）：分享文案与海报页脚使用它，顶栏 GitHub 按钮仍指向源码仓库
+const SITE_URL = 'https://boat.lucumt.info';
 const SHARE_HASHTAG = '#Tidebreaker #逐浪';
 
 const STORAGE_KEYS = {
