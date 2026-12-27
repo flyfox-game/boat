@@ -105,7 +105,7 @@ test('01 离线加载、零外部依赖、GitHub 链接与默认配置', async (
     const rect = gh.getBoundingClientRect();
     return {
       title: document.title, hasApp: !!window.__TIDE__, state: __TIDE__.game.state,
-      ghHref: gh.href, ghTarget: gh.target, ghRel: gh.rel, ghText: gh.textContent.trim(),
+      ghHref: gh.href, ghTarget: gh.target, ghRel: gh.rel, ghText: gh.textContent.trim(), ghTitle: gh.getAttribute('title'),
       ghVisible: rect.width > 0 && rect.height > 0 && rect.right <= innerWidth && rect.left >= 0,
       ghAria: gh.getAttribute('aria-label'),
       scripts: [...document.querySelectorAll('script[src]')].map((s) => s.getAttribute('src')),
@@ -123,13 +123,14 @@ test('01 离线加载、零外部依赖、GitHub 链接与默认配置', async (
   assert.match(info.title, /逐浪/);
   assert.equal(info.hasApp, true);
   assert.equal(info.state, 'menu');
-  assert.match(info.ghHref, /^https:\/\/github\.com\/flyfox-game\/boat\/?$/);
+  assert.match(info.ghHref, /^https:\/\/boat\.lucumt\.info\/?$/, '顶栏 GitHub 按钮链接应指向线上地址，实际 ' + info.ghHref);
   assert.equal(info.ghTarget, '_blank');
   assert.match(info.ghRel, /noopener/);
   assert.match(info.ghRel, /noreferrer/);
   assert.equal(info.ghText, 'GitHub');
   assert.equal(info.ghVisible, true);
-  assert.match(info.ghAria, /flyfox-game\/boat/);
+  assert.match(info.ghAria, /boat\.lucumt\.info/);
+  assert.match(info.ghTitle, /boat\.lucumt\.info/);
   assert.deepEqual(info.scripts, ['game.js']);
   assert.deepEqual(info.links, ['styles.css']);
   assert.deepEqual(info.extResources, []);

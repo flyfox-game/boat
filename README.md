@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **本仓库的代码与文档均由 DeepSeek <img src="./deepseek.svg" alt="DeepSeek logo" width="20" height="20" align="absmiddle" /> 生成。**
+
 # 逐浪 · TIDEBREAKER
 
 简体中文 | [English](./README.en.md)
@@ -6,7 +9,7 @@
 
 - **在线体验**：<https://boat.lucumt.info>（GitHub Pages 自定义域名；备用地址 <https://flyfox-game.github.io/boat/>），桌面与手机浏览器均可直接打开。
 - **本地直接打开即玩**：双击 `index.html` 即可在本地浏览器中运行；不需要安装 Node.js、npm、任何第三方包，也不需要联网或构建。
-- **项目仓库**：<https://github.com/flyfox-game/boat>（页面右上角的 GitHub 按钮直达仓库）。
+- **项目仓库**：<https://github.com/flyfox-game/boat>（源码托管在 GitHub；页面右上角的 GitHub 按钮按后续要求指向线上地址 <https://boat.lucumt.info>）。
 - **零依赖、离线可用**：没有第三方库、没有 CDN、没有外部图片或音频文件。3D 画面由 Canvas 2D 软件 3D 管线实时绘制，背景音乐、引擎声与全部音效由 Web Audio API 实时合成；仅内置两套开源字体（得意黑与 Barlow Condensed，已以 base64 内嵌到 `styles.css`）。
 - 实现原理与系统架构见 [ARCHITECTURE.zh-CN.md](./ARCHITECTURE.zh-CN.md)（[English](./ARCHITECTURE.md)）。
 
@@ -62,7 +65,7 @@
 | 主菜单 `Enter` | 开始比赛（焦点在其它按钮上时按下会激活该按钮） |
 | 主菜单 `←` `→` 或 `1` `2` `3` | 选择简单 / 中等 / 困难；`[` `]` 在当前难度的两条赛道间切换 |
 | 暂停界面 `Enter` / 结算界面 `Enter` | 继续比赛 / 再战一局（焦点离开按钮时） |
-| 右上角 GitHub 按钮 | 在新标签页打开 <https://github.com/flyfox-game/boat> |
+| 右上角 GitHub 按钮 | 在新标签页打开线上地址 <https://boat.lucumt.info>（按钮文字与图标仍为 GitHub） |
 | 分享面板 | 预览 1080×1440 海报，可保存 PNG、复制战绩文案；支持 `navigator.share` 的设备还可调起系统分享 |
 
 ## 需求对照
@@ -77,7 +80,7 @@
 | 6 | 撞赛道边缘或障碍物原地打圈等待 2 秒；撞其他游艇原地打圈等待 4 秒 | `SPIN.EDGE = SPIN.OBSTACLE = 2.0`、`SPIN.BOAT = 4.0`；等待期间位置冻结、持续旋转、速度归零、输入无效；碰撞瞬间沿赛道弹开 **2 个车身（7.8 m）** 后开始打圈；**等待结束后艇首自动回正到当前赛道前进方向**，并给予短暂保护；玩家与 AI 相撞时两艇前后分开并双方同时打圈 4 秒 |
 | 7 | 只要有一方到达终点，游戏结束 | 每帧检测所有赛艇；任何一艘（玩家或 AI）越过终点立即进入 `finished` 并弹出结算面板，记录冠军与最终排名；时间到且无人冲线时按当前进度排名 |
 | 9 | 全程背景音乐 | 单一 `AudioEngine` 持续调度昼夜两套原创合成器配乐（主菜单、倒计时、比赛、暂停压低、结算界面都持续播放），叠加海浪环境声与随速度变化的引擎声 |
-| 10 | 页面有 GitHub 链接指向 `https://github.com/flyfox-game/boat` | 顶栏右上角 `#githubLink` 链接按钮（`target="_blank"`、`rel="noopener noreferrer"`、`aria-label`），桌面端与手机端均可见；分享文案与海报页脚则附在线体验地址 `boat.lucumt.info`（见 `SITE_URL`） |
+| 10 | 页面上要有 GitHub 按钮链接 | 顶栏右上角 `#githubLink` 链接按钮（`target="_blank"`、`rel="noopener noreferrer"`、`aria-label`），桌面端与手机端均可见；按用户后续要求，按钮链接指向线上地址 <https://boat.lucumt.info>，分享文案与海报页脚同样使用 `boat.lucumt.info`（见 `SITE_URL`）；源码仓库地址保留在文档与 `config.GITHUB_URL` 中 |
 | 11 | 统计与分享历史记录 | `localStorage` 保存至多 60 条历史；「赛事档案」展示总场次、冠军数、胜率、最快夺冠、名次分布柱状图、近期战绩、各难度战绩与完整记录表；支持分享整份档案海报、单场战报海报、复制文案、保存 PNG 与系统分享 |
 | 12 | 3D 场景展示 | 自研 Canvas 2D 软件 3D 管线：透视投影、近平面裁剪、画家算法、双面光照、距离雾化、程序化摩托艇 / 道具 / 障碍 / 门架模型、粒子水花、软泡沫尾迹、发光精灵，以及带专属 logo 徽章并上下错开的 3D 标签 |
 | 13 | 仿照 `shooting` 添加中英文版设计文档与说明文档 | 本文件、`README.en.md`、`ARCHITECTURE.zh-CN.md`、`ARCHITECTURE.md`，并附 `docs/superpowers/` 设计说明与实现计划；目录结构、构建脚本、测试驱动与截图组织方式同样沿用 `shooting` |
@@ -191,6 +194,7 @@ boat/
 ├── tidebreaker-game-page.png      # 主界面截图（README 首图）
 ├── CNAME                          # GitHub Pages 自定义域名（boat.lucumt.info）
 ├── .nojekyll                      # 跳过 Jekyll 处理，按原样发布静态文件
+├── deepseek.svg                   # README 顶部声明中展示的 DeepSeek 图标
 ├── docs/superpowers/
 │   ├── specs/2026-12-27-tidebreaker-design.md  # 需求与设计取舍记录
 │   └── plans/2026-12-27-tidebreaker.md         # 实现与验证计划
@@ -236,7 +240,7 @@ node tools/screenshots.mjs          # 可选：重新生成文档截图（约 27
 
 测试通过 DevTools 协议启动无头浏览器并直接打开 `file://…/index.html`，覆盖：
 
-1. **离线加载与零依赖**：页面标题、主菜单、字体已内嵌并可用、仅引用同目录 `game.js` / `styles.css`、全程无 http(s) 请求、GitHub 链接地址 / 新标签页 / `rel` / 可见性、默认 5 分钟、默认难度与赛道卡片、三档难度与六条唯一赛道、200 km/h 配置。
+1. **离线加载与零依赖**：页面标题、主菜单、字体已内嵌并可用、仅引用同目录 `game.js` / `styles.css`、全程无 http(s) 请求、GitHub 按钮链接指向线上地址 / 新标签页 / `rel` / 可见性、默认 5 分钟、默认难度与赛道卡片、三档难度与六条唯一赛道、200 km/h 配置。
 2. **昼夜模式**：按钮与 `N` 键切换、`data-theme` 与 `aria-pressed`、配乐情绪切换、`themeMix` 过渡到 1、渲染画面数据与面片数变化、偏好跨刷新持久化。
 3. **难度 / 赛道 / 时限**：卡片与数字键 / 方括号切换、缩略图实际绘制、六条赛道几何差异（宽度、长度、最小曲率半径、急弯占比、障碍数、岸线不折叠），并逐条验证**不是圆环**：同时拥有明显左弯与右弯（左弯 > 360°、右弯 > 80°）、6 段以上左右交替弯道、到形心半径起伏比 ≤ 0.65；默认 300 秒、加减与预设、1–15 分钟夹取、设置跨刷新恢复。
 4. **同线起跑与操控**：点击出发解锁音频、十艇 `raceDist = 0` 且横向间距大于碰撞距离、倒计时 3→2→1→GO、倒计时镜头拉远、HUD 初始值、`↑` 加速灯与速度 / 导航 / 计时更新、持续按住越久越快、`↓` 减速灯与动态制动、`←→` 转向灯与偏航角（含**轻点一步 ≈ 0.045 rad、按住再缓慢回转、连续 5 次轻点 ≈ 5 步**的专项断言）、`WASD` 同义键、逆行提示、震屏衰减归零、小地图随位置变化、进度 / 距离 / ETA、配乐调度持续推进。
