@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="逐浪 · TIDEBREAKER — 纯 HTML、CSS、原生 JavaScript 与 Canvas 2D 打造的 3D 摩托艇竞速游戏。十艘摩托艇同线起跑争夺冠军，极速可达 200 km/h，支持昼夜模式、三档难度、六条赛道、可调时限、导航小地图、历史统计与战绩海报分享，无需任何依赖，双击即玩。">
+  <meta name="theme-color" content="#042832">
+  <title>逐浪 · TIDEBREAKER — 3D 摩托艇竞速</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23042832'/%3E%3Cpath d='M6 42c8-8 16-8 24 0s16 8 28 0v10H6z' fill='%2325d3d6'/%3E%3Cpath d='M16 36l28-14 6 12-22 8z' fill='%23ff5a36'/%3E%3Cpath d='M27 29l9 11' stroke='%23fff6ea' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    // 首屏前恢复昼夜偏好，避免主题闪烁
+    try {
+      var __tbPrefs = JSON.parse(localStorage.getItem('tidebreaker-prefs-v1') || '{}');
+      if (__tbPrefs.theme === 'night') {
+        document.documentElement.setAttribute('data-theme', 'night');
+        var __tbMeta = document.querySelector('meta[name="theme-color"]');
+        if (__tbMeta) __tbMeta.setAttribute('content', '#040a1c');
+      }
+    } catch (e) { /* 本地存储不可用时保持白天模式 */ }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" data-state="menu" data-theme="day">
+    <canvas id="scene" role="img" aria-label="逐浪 3D 游戏画面：驾驶摩托艇在六条水上赛道与九艘对手赛艇竞速，方向键加速、减速与转向"></canvas>
+    <div class="scene-vignette" aria-hidden="true"></div>
+    <div class="fx-speed" id="speedVignette" aria-hidden="true"></div>
+    <div class="fx-flash" id="flashLayer" aria-hidden="true"></div>
+
+    <!-- ======================= 顶栏 ======================= -->
+    <header class="topbar" id="topbar">
+      <button type="button" class="brand-mini" id="brandHome" title="返回主菜单" aria-label="逐浪 TIDEBREAKER，返回主菜单">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <path d="M3 26c5-5 10-5 15 0s11 5 19-1v7c-8 6-14 6-20 1s-9-4-14 0z" fill="currentColor" opacity=".55"/>
+            <path d="M9 23L26 11l4 8-14 6z" fill="#ff5a36"/>
+            <path d="M16 19l7 7" fill="none" stroke="#fff6ea" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-mini__cn">逐浪</span>
+        <span class="brand-mini__en">TIDEBREAKER</span>
+      </button>
+      <div class="topbar__actions">
+        <div class="theme-switch" role="group" aria-label="白天与黑夜模式切换">
+          <button type="button" class="theme-opt is-active" id="themeDay" data-theme-choice="day" aria-pressed="true" title="切换到白天模式">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.2 3.2l1.4 1.4M11.4 11.4l1.4 1.4M12.8 3.2l-1.4 1.4M4.6 11.4l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>白昼</span>
+          </button>
+          <button type="button" class="theme-opt" id="themeNight" data-theme-choice="night" aria-pressed="false" title="切换到黑夜模式 (N)">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.4 10.2A5.7 5.7 0 0 1 5.8 2.6a5.8 5.8 0 1 0 7.6 7.6Z"/></svg>
+            <span>黑夜</span>
+          </button>
+        </div>
+        <button type="button" class="chip-btn" id="soundBtn" aria-pressed="true" aria-label="静音或恢复全部声音" title="静音 / 恢复全部声音 (M)">
+          <svg class="icon-sound-on" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 5.6h2.3L7.6 3v10L4.3 10.4H2z"/><path d="M9.8 5.2a3.9 3.9 0 0 1 0 5.6M11.8 3.2a6.8 6.8 0 0 1 0 9.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-sound-off" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 5.6h2.3L7.6 3v10L4.3 10.4H2z"/><path d="M10.2 5.8l4 4.4M14.2 5.8l-4 4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span id="soundLabel">音乐 开</span>
+          <kbd class="chip-btn__key" aria-hidden="true">M</kbd>
+        </button>
+        <button type="button" class="chip-btn" id="historyBtn" title="历史记录与统计 (H)" aria-label="打开历史记录与统计">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 13V8h2.4v5zM6.8 13V4.5h2.4V13zM10.6 13V6.5H13V13z" fill="currentColor"/></svg>
+          <span>档案</span>
+          <kbd class="chip-btn__key" aria-hidden="true">H</kbd>
+        </button>
+        <button type="button" class="chip-btn chip-btn--pause" id="pauseBtn" title="暂停 / 继续 (P)" aria-label="暂停游戏" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3.4" y="2.8" width="3.2" height="10.4" rx="0.8" fill="currentColor"/><rect x="9.4" y="2.8" width="3.2" height="10.4" rx="0.8" fill="currentColor"/></svg>
+          <span id="pauseLabel">暂停</span>
+          <kbd class="chip-btn__key" aria-hidden="true">P</kbd>
+        </button>
+        <a class="github-link" id="githubLink" href="https://github.com/flyfox-game/boat" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 打开项目仓库 flyfox-game/boat" title="GitHub 仓库：flyfox-game/boat">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 .3a7.7 7.7 0 0 0-2.43 15c.38.07.53-.17.53-.37v-1.3c-2.15.47-2.6-1.03-2.6-1.03-.35-.9-.86-1.14-.86-1.14-.7-.48.06-.47.06-.47.78.05 1.19.8 1.19.8.7 1.2 1.82.85 2.27.65.07-.5.27-.85.5-1.05-1.72-.2-3.53-.86-3.53-3.83 0-.85.3-1.54.8-2.08-.08-.2-.35-.99.08-2.06 0 0 .65-.21 2.12.79a7.4 7.4 0 0 1 3.86 0c1.48-1 2.12-.79 2.12-.79.43 1.07.16 1.86.08 2.06.5.54.8 1.23.8 2.08 0 2.98-1.82 3.63-3.55 3.82.28.24.53.72.53 1.45v2.14c0 .2.14.45.54.37A7.7 7.7 0 0 0 8 .3Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ======================= 主菜单 ======================= -->
+    <main id="menuScreen" class="menu-screen" aria-label="主菜单">
+      <section class="hero" aria-label="游戏介绍">
+        <div class="hero__kicker"><i aria-hidden="true"></i>3D 摩托艇竞速 · 十艇争流</div>
+        <h1 class="hero__title">
+          <span class="hero__cn">逐浪</span>
+          <span class="hero__en" aria-hidden="true">TIDEBREAKER</span>
+        </h1>
+        <p class="hero__lead">十艘摩托艇同线起跑，一条左右回旋的水道。<br>长按加速冲上 200 km/h，轻点方向键小幅转向，率先冲线的人把名字留在浪尖上。</p>
+        <ul class="hero__facts" aria-label="赛事速览">
+          <li><strong>10</strong><span>艇同场</span></li>
+          <li><strong>6</strong><span>条赛道</span></li>
+          <li><strong>3</strong><span>档难度</span></li>
+          <li><strong>2s<em>/</em>4s</strong><span>碰撞打圈</span></li>
+        </ul>
+        <button type="button" class="menu-record" id="menuRecord" aria-label="查看本地赛事档案">
+          <span class="menu-record__kicker">本地赛事档案</span>
+          <span class="menu-record__main" id="menuRecordMain">还没有完赛记录</span>
+          <span class="menu-record__sub" id="menuRecordSub">完成第一场比赛，战绩与海报会保存在此浏览器</span>
+          <span class="menu-record__arrow" aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <section class="setup-panel" aria-label="赛事设置">
+        <div class="setup-panel__head">
+          <div>
+            <span class="panel-kicker">RACE CONTROL</span>
+            <h2>赛事设置</h2>
+          </div>
+          <span class="setup-panel__badge" id="setupSummary">简单 · 晨湾环线</span>
+        </div>
+
+        <div class="setup-group">
+          <div class="setup-label"><span>难度</span><small>不同难度的弯道、宽度与对手强度各不相同</small></div>
+          <div class="diff-row" id="diffRow" role="group" aria-label="难度选择">
+            <button type="button" class="diff-btn is-active" data-difficulty="easy" aria-pressed="true">
+              <span class="diff-btn__top"><strong>简单</strong><em>EASY</em></span>
+              <small>宽阔水道 · 左右缓弯</small>
+            </button>
+            <button type="button" class="diff-btn" data-difficulty="medium" aria-pressed="false">
+              <span class="diff-btn__top"><strong>中等</strong><em>MEDIUM</em></span>
+              <small>左右连弯 · 浮标与礁石</small>
+            </button>
+            <button type="button" class="diff-btn" data-difficulty="hard" aria-pressed="false">
+              <span class="diff-btn__top"><strong>困难</strong><em>HARD</em></span>
+              <small>急弯回旋 · 九艇紧咬</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="setup-group">
+          <div class="setup-label"><span>赛道</span><small id="trackHint">2 条可选 · 点击切换</small></div>
+          <div class="track-row" id="trackRow" role="radiogroup" aria-label="赛道选择"></div>
+        </div>
+
+        <div class="setup-group">
+          <div class="setup-label"><span>比赛时限</span><small>任一赛艇率先冲线即结束；时限到则按当前进度排名</small></div>
+          <div class="duration-row">
+            <div class="duration-stepper" role="group" aria-label="调整比赛时限">
+              <button type="button" id="durationMinus" aria-label="减少 1 分钟">−</button>
+              <div class="duration-value">
+                <strong id="durationValue">05:00</strong>
+                <span id="durationSub">5 分钟</span>
+              </div>
+              <button type="button" id="durationPlus" aria-label="增加 1 分钟">+</button>
+            </div>
+            <div class="duration-presets" id="durationPresets" role="group" aria-label="时限快捷选项">
+              <button type="button" data-minutes="2">2′</button>
+              <button type="button" data-minutes="3">3′</button>
+              <button type="button" data-minutes="5" class="is-active">5′</button>
+              <button type="button" data-minutes="8">8′</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="startBtn" class="start-btn">
+          <span class="start-btn__main">
+            <span class="start-btn__flag" aria-hidden="true"></span>
+            <span id="startLabel">鸣笛出发</span>
+            <kbd>Enter</kbd>
+          </span>
+          <span class="start-btn__sub">START RACE · 率先冲线者获胜</span>
+        </button>
+
+        <p class="setup-controls" aria-label="操作提示">
+          <span><kbd>↑</kbd> 长按加速至 200</span><span><kbd>↓</kbd> 动态减速</span><span><kbd>←</kbd><kbd>→</kbd> 轻点小幅转向</span><span><kbd>N</kbd> 昼夜</span><span><kbd>P</kbd> 暂停</span>
+        </p>
+      </section>
+
+      <p class="menu-foot">纯原生 Canvas 3D · Web Audio 实时配乐 · 零依赖离线可玩</p>
+    </main>
+
+    <!-- ======================= 游戏 HUD ======================= -->
+    <div id="hud" class="hud" aria-hidden="true">
+      <div class="hud-tl">
+        <div class="hud-rank">
+          <span class="hud-label">名次 POSITION</span>
+          <div class="hud-rank__line"><span class="hud-rank__p">P</span><strong id="hudRank">10</strong><span class="hud-rank__total">/ 10</span></div>
+        </div>
+        <div class="hud-track">
+          <strong id="hudTrackName">晨湾环线</strong>
+          <span id="hudTrackMeta">简单 · 2.10 km</span>
+        </div>
+      </div>
+
+      <div class="hud-tc">
+        <div class="hud-timer panel-glass" id="hudTimer">
+          <span class="hud-label">剩余时限 TIME LEFT</span>
+          <strong id="hudTimeLeft">05:00.0</strong>
+          <div class="hud-timer__sub"><span id="hudElapsed">已用时 00:00.0</span><span id="hudLimit">时限 05:00</span></div>
+          <div class="hud-timer__bar"><i id="hudTimeFill"></i></div>
+        </div>
+      </div>
+
+      <aside class="hud-nav panel-glass" aria-label="导航视图">
+        <div class="hud-nav__head"><span class="hud-label">导航 NAVIGATION</span><span class="hud-nav__live"><i></i>LIVE</span></div>
+        <canvas id="navCanvas" width="480" height="360" aria-label="赛道导航小地图：显示十艘赛艇位置、障碍、终点、剩余距离与预计到达时间"></canvas>
+        <div class="hud-nav__stats">
+          <div><span>进度</span><strong id="navPercent">0%</strong></div>
+          <div><span>距终点</span><strong id="navRemaining">0 m</strong></div>
+          <div><span>预计到达</span><strong id="navEta">约 00:00</strong></div>
+        </div>
+        <div class="hud-nav__bar"><i id="navProgressFill"></i><span class="hud-nav__flag" aria-hidden="true"></span></div>
+      </aside>
+
+      <div class="hud-bl">
+        <div class="speedo panel-glass">
+          <span class="hud-label">航速 SPEED</span>
+          <div class="speedo__main"><strong id="hudSpeed">0</strong><span>km/h</span></div>
+          <div class="speedo__bar"><i id="hudSpeedFill"></i></div>
+          <div class="speedo__meta"><span id="hudDriveState">待命</span><span id="hudTopSpeed">极速 0 / 200 km/h</span></div>
+        </div>
+      </div>
+
+      <div class="hud-bc">
+        <div class="lightpad panel-glass" role="group" aria-label="方向控制与灯光提示">
+          <div class="lightpad__head"><span class="hud-label">操作灯光 CONTROL LIGHTS</span><span id="hudSpinHint">等待发令</span></div>
+          <div class="lightpad__grid">
+            <button type="button" class="keylight keylight--up" data-light="up" aria-label="加速（↑ 或 W）" aria-pressed="false"><span class="keylight__arrow" aria-hidden="true">▲</span><span class="keylight__name">加速</span><kbd>↑</kbd></button>
+            <button type="button" class="keylight keylight--left" data-light="left" aria-label="左转（← 或 A）" aria-pressed="false"><span class="keylight__arrow" aria-hidden="true">◀</span><span class="keylight__name">左转</span><kbd>←</kbd></button>
+            <button type="button" class="keylight keylight--down" data-light="down" aria-label="减速（↓ 或 S）" aria-pressed="false"><span class="keylight__arrow" aria-hidden="true">▼</span><span class="keylight__name">减速</span><kbd>↓</kbd></button>
+            <button type="button" class="keylight keylight--right" data-light="right" aria-label="右转（→ 或 D）" aria-pressed="false"><span class="keylight__arrow" aria-hidden="true">▶</span><span class="keylight__name">右转</span><kbd>→</kbd></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-br">
+        <div id="hudSpotter" class="spotter"><span class="spotter__dot" aria-hidden="true"></span><span id="hudSpotterText">紧咬前艇，寻找超车线</span></div>
+        <div class="hud-keys"><span><kbd>P</kbd> 暂停</span><span><kbd>N</kbd> 昼夜</span><span><kbd>M</kbd> 静音</span></div>
+      </div>
+
+      <div id="wrongWay" class="wrong-way" role="alert" hidden>逆行！请调头 <small>WRONG WAY</small></div>
+
+      <div id="spinBanner" class="spin-banner" role="status" aria-live="polite" hidden>
+        <div class="spin-banner__icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false"><path d="M33 20a13 13 0 1 1-4.2-9.6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M29.5 3.8v7h-7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="spin-banner__body">
+          <strong id="spinTitle">撞上赛道边缘 · 原地打转</strong>
+          <span id="spinDesc">打圈等待 2.0 秒</span>
+          <div class="spin-banner__bar"><i id="spinFill"></i></div>
+        </div>
+        <div class="spin-banner__count"><strong id="spinCount">2.0</strong><span>秒</span></div>
+      </div>
+
+      <div id="raceToasts" class="race-toasts" aria-live="polite"></div>
+    </div>
+
+    <!-- ======================= 发令倒计时 ======================= -->
+    <div id="countdownOverlay" class="countdown-overlay" hidden aria-live="assertive">
+      <div class="countdown__track" id="countdownTrack">晨湾环线 · 简单</div>
+      <div class="countdown__num" id="countdownNum">3</div>
+      <div class="countdown__label" id="countdownLabel">准备出发 · 3 秒后鸣笛</div>
+    </div>
+
+    <!-- ======================= 暂停 ======================= -->
+    <div id="pauseOverlay" class="modal-layer" hidden>
+      <div class="modal pause-card" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <span class="panel-kicker">RACE PAUSED</span>
+        <h2 id="pauseTitle">比赛暂停</h2>
+        <p class="pause-desc">计时、对手与水面都已冻结，背景音乐仍在轻轻播放。</p>
+        <div class="pause-stats">
+          <div><span>当前名次</span><strong id="pauseRank">P10</strong></div>
+          <div><span>已用时</span><strong id="pauseTime">00:00.0</strong></div>
+          <div><span>剩余时限</span><strong id="pauseLeft">05:00.0</strong></div>
+        </div>
+        <div class="pause-actions">
+          <button type="button" class="btn btn--primary" id="resumeBtn">继续比赛 <kbd>P</kbd></button>
+          <button type="button" class="btn" id="pauseRestartBtn">重新开始</button>
+          <button type="button" class="btn" id="pauseMenuBtn">返回主菜单</button>
+        </div>
+        <p class="pause-controls"><span><kbd>↑</kbd> 长按加速</span><span><kbd>↓</kbd> 减速</span><span><kbd>←</kbd><kbd>→</kbd> 轻点小幅转向</span><span>撞边 / 障碍打圈 2 秒并弹开 2 个车身</span><span>撞艇双方打圈 4 秒并弹开 2 个车身</span><span>结束后艇首自动回正</span></p>
+      </div>
+    </div>
+
+    <!-- ======================= 结算 ======================= -->
+    <div id="resultOverlay" class="modal-layer result-layer" hidden>
+      <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div class="result-top" id="resultTop">
+          <div class="result-headline">
+            <span class="panel-kicker" id="resultKicker">RACE FINISHED</span>
+            <h2 id="resultTitle">冠军冲线！</h2>
+            <p id="resultSubtitle">你在晨湾环线率先抵达终点</p>
+            <div class="result-badges" id="resultBadges"></div>
+          </div>
+          <div class="result-time">
+            <span id="resultTimeLabel">冲线用时</span>
+            <strong id="resultTime">00:00.0</strong>
+            <small id="resultTimeSub">晨湾环线 · 简单 · 时限 05:00</small>
+          </div>
+        </div>
+        <div class="result-body">
+          <div class="result-left">
+            <div class="result-stats" id="resultStats"></div>
+          </div>
+          <div class="result-standings">
+            <div class="result-standings__head"><h3>最终排名</h3><span>共 10 艇</span></div>
+            <ol id="resultStandings"></ol>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn btn--primary" id="resultRestartBtn">再战一局 <kbd>Enter</kbd></button>
+          <button type="button" class="btn btn--accent" id="resultShareBtn">分享战绩</button>
+          <button type="button" class="btn" id="resultHistoryBtn">查看历史档案</button>
+          <button type="button" class="btn btn--ghost" id="resultMenuBtn">返回主菜单</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================= 历史档案 ======================= -->
+    <div id="historyOverlay" class="modal-layer" hidden>
+      <div class="modal history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+        <header class="modal-head">
+          <div><span class="panel-kicker">RACE ARCHIVE</span><h2 id="historyTitle">赛事档案</h2></div>
+          <button type="button" class="modal-close" id="historyClose" aria-label="关闭历史档案">×</button>
+        </header>
+        <div class="history-body" id="historyBody"></div>
+        <footer class="modal-foot">
+          <button type="button" class="btn btn--accent" id="historyShareBtn">分享我的档案</button>
+          <button type="button" class="btn btn--danger-ghost" id="historyClearBtn">清空记录</button>
+          <span class="modal-foot__spacer"></span>
+          <button type="button" class="btn" id="historyCloseBtn">关闭</button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ======================= 分享 ======================= -->
+    <div id="shareOverlay" class="modal-layer" hidden>
+      <div class="modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+        <header class="modal-head">
+          <div><span class="panel-kicker" id="shareKicker">SHARE THE RESULT</span><h2 id="shareTitle">分享战绩</h2></div>
+          <button type="button" class="modal-close" id="shareClose" aria-label="关闭分享面板">×</button>
+        </header>
+        <div class="share-body">
+          <div class="share-preview">
+            <canvas id="shareCanvas" width="1080" height="1440" aria-label="分享海报预览"></canvas>
+            <span class="share-preview__tag" id="sharePosterTag">1080 × 1440 海报</span>
+          </div>
+          <div class="share-side">
+            <label for="shareText" class="share-label">战绩文案</label>
+            <textarea id="shareText" readonly rows="10" spellcheck="false"></textarea>
+            <div class="share-actions">
+              <button type="button" class="btn btn--primary" id="shareSaveBtn">保存海报 PNG</button>
+              <button type="button" class="btn" id="shareCopyBtn">复制文案</button>
+              <button type="button" class="btn" id="shareSystemBtn" hidden>系统分享</button>
+            </div>
+            <p class="share-note">海报在本机实时绘制，不会上传任何数据；分享链接指向项目 GitHub 仓库。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
