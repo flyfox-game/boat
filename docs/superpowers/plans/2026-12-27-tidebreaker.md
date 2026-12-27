@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - 零第三方依赖、零外部资源请求，`file://` 离线直接运行必须可用。
-- 仓库地址为 `https://github.com/flyfox-game/boat`（`GITHUB_URL`，保留在文档与调试接口中）；线上地址固定为 `https://boat.lucumt.info`（`SITE_URL`，用于页面顶栏「在线版」按钮、分享文案与海报页脚）。
+- 仓库地址为 `https://github.com/flyfox-game/boat`（`GITHUB_URL`，保留在文档与调试接口中）；线上地址固定为 `https://boat.lucumt.info`（`SITE_URL`，用于页面顶栏 GitHub 图标按钮、分享文案与海报页脚）。
 - 源码改动位于 `src/` 与 `index.html`；每次改动后运行 `node tools/build.mjs` 生成 `game.js` / `styles.css`，再运行 `node --test tests/game.test.mjs`。
 - 用户偏好（优先于技能默认）：**不执行 git init / commit / push**，各任务以“构建 + 测试通过”收尾。
 - 画面、模型、音乐、音效、海报均由原生 API 实时生成，不新增图片或音频素材。
@@ -179,6 +179,6 @@
 - [x] `node tools/build.mjs` → `game.js` 272.5 KB（10 个模块）、`styles.css` 1,673.3 KB。
 - [x] `node --check game.js` 通过。
 - [x] `node --test tests/game.test.mjs` 13/13 通过。
-- [x] 分享文案末行与战报 / 档案海报页脚地址由仓库地址改为线上地址 `https://boat.lucumt.info`，并重新生成 `share.png` / `share-poster.png` 等截图；游戏内顶栏按钮的 `href`（及 `aria-label` / `title`）同步改为线上地址，按钮文字改为「在线版」、图标改为地球（沿用 `#githubLink` 标识与 `.github-link` 样式）。
+- [x] 分享文案末行、战报 / 档案海报页脚与游戏内顶栏 GitHub 图标按钮（仅图标、无文字）统一使用线上地址 `https://boat.lucumt.info`，并重新生成相关截图。
 - [x] `node tools/screenshots.mjs` 无错误输出，截图与海报已更新。
 - [x] 应用户要求提交并推送至 <https://github.com/flyfox-game/boat>（`main` 分支，提交者为 `lucumt`），GitHub Pages 已发布线上版 <https://boat.lucumt.info>。

@@ -53,8 +53,8 @@ A **3D jetski racing game** built with pure HTML, CSS and vanilla JavaScript tha
 | 6 | Edge / obstacle spin 2 s, boat collision spin 4 s | `60-game.js` (edge check in `stepBoatPhysics`, `resolveCollisions`, `knockBackFromObstacle`, `separateBoatsAlongTrack`, `triggerSpin`) | 06: 2.0 / 4.0 s, frozen in place, rotation, no double counting, **two-length knock-back**, auto-realign, grace period, UI / SFX |
 | 7 | Any boat reaching the finish ends the race | `60-game.js` (`checkFinish`, `finishRace`) | 08: player champion, AI champion (player 2nd), timeout standings by progress |
 | 9 | Background music throughout | `10-audio.js` (`MUSIC_SCORES`, `_scheduler`, `_scheduleStep`, `_applyMusicGain`), `60-game.js` (`_setState`, `pause`, `resume`) | 04 (scheduler advancing, levels), 11 (menu / countdown / race / pause / result scheduling, pause ducking, scheduling while muted) |
-| 10 | A link button on the page (originally the GitHub button, now the “在线版” Online button) | `index.html` (`#githubLink`) | 01: button label “在线版”, `href = https://boat.lucumt.info`, target / rel / aria-label / title / visibility |
-| Added | Top-bar “在线版” button, share text and posters use the online address | `00-config.js` (`SITE_URL`), `index.html` (`#githubLink`, share note), `65-share.js` (`buildShareText`, `drawPosterFooter`) | 01: button label is “在线版”, and its `href`, `aria-label` and `title` use `boat.lucumt.info`; 09 / 10: single-race and archive share texts contain `https://boat.lucumt.info` and no `github.com` |
+| 10 | An online-version entry button on the page | `index.html` (`#githubLink`) | 01: GitHub icon only (no text), `href = https://boat.lucumt.info`, target / rel / aria-label / title / visibility |
+| Added | Share text and posters use the online address | `00-config.js` (`SITE_URL`), `65-share.js` (`buildShareText`, `drawPosterFooter`), `index.html` (share note) | 09 / 10: single-race and archive share texts contain `https://boat.lucumt.info` and no `github.com` |
 | 11 | History statistics and sharing | `60-game.js` (`loadRecords` / `saveRecords` / `finishRace`), `65-share.js` (`computeHistoryStats`, `buildShareText`, `renderShareCard`), `70-ui.js` (`openHistory`, `renderHistory`, `openShare`) | 09 (six seeded records, panel, two-step clear, dirty data, 60 cap), 10 (posters, copy, PNG, system share) |
 | 12 | 3D scene presentation | `20-render.js`, `30-models.js`, `40-world.js`, `50-effects.js`, `60-game.js` (`render`, `submitBoat`) | 01 / 02 (face counts and image change), screenshots, 13 (no errors) |
 | 13 | Bilingual docs modelled on `shooting` | `README.md`, `README.en.md`, `ARCHITECTURE.zh-CN.md`, `ARCHITECTURE.md`, `docs/superpowers/` | Document review and `tools/screenshots.mjs` |
@@ -215,7 +215,7 @@ Dependencies are one-way: `80 → 70 → 60 → 40/30/20 → 00`; `10` and `65` 
 | `AI_SEPARATE_DIST` | 1.55 m | Target spacing for AI–AI soft separation |
 | `LOGOS` | 10 × `{ key, ink, paths[] }` | Unique vector logo and ink colour per boat |
 | `GITHUB_URL` | `https://github.com/flyfox-game/boat` | Repository address: a constant for docs and the debug API (the page button now points to `SITE_URL`) |
-| `SITE_URL` | `https://boat.lucumt.info` | Online address: the `href` of the top-bar “在线版” button (`#githubLink`), the last line of share texts, and the race / archive poster footer (shown as `SITE_URL.replace('https://', '')`) |
+| `SITE_URL` | `https://boat.lucumt.info` | Online address: the `href` of the top-bar GitHub icon button (`#githubLink`), the last line of share texts, and the race / archive poster footer (shown as `SITE_URL.replace('https://', '')`) |
 
 ### 3.2 Dynamic Physics and Pure Functions
 
@@ -579,7 +579,7 @@ eta       = remaining / max(6, speedMs)           // seconds, shown as “约 mm
 | Region | Key nodes | Notes |
 | --- | --- | --- |
 | Stage | `#scene`, `.scene-vignette`, `#speedVignette`, `#flashLayer` | Full-screen canvas, menu / race vignettes, high-speed vignette, crash / win flash |
-| Top bar `.topbar` | `#brandHome`, `#themeDay/#themeNight`, `#soundBtn`, `#historyBtn`, `#pauseBtn`, `#githubLink` | Fixed top; pause button shown during races; `#githubLink` is now the “在线版” (Online) button (globe icon + “在线版” label, keeping the original id and `.github-link` styling) whose `href` points to the online address <https://boat.lucumt.info>; mobile keeps the button label |
+| Top bar `.topbar` | `#brandHome`, `#themeDay/#themeNight`, `#soundBtn`, `#historyBtn`, `#pauseBtn`, `#githubLink` | Fixed top; pause button shown during races; `#githubLink` is a GitHub icon-only button (no text) pointing to <https://boat.lucumt.info> |
 | Menu `#menuScreen` | `.hero` (title, lead, `#menuRecord`), `.setup-panel` (`#diffRow`, `#trackRow`, `#duration*`, `#startBtn`) | Two columns on desktop, stacked and scrollable at ≤ 980 px |
 | HUD `#hud` | `.hud-tl` (rank / circuit), `.hud-tc` (timer), `.hud-nav` (`#navCanvas` + three readouts), `.hud-bl` (speedometer), `.hud-bc` (`#lightpad` four keys), `.hud-br` (spotter and key hints), `#wrongWay`, `#spinBanner`, `#raceToasts` | Visible during countdown / race / pause; `aria-hidden` follows state |
 | Countdown `#countdownOverlay` | `#countdownTrack`, `#countdownNum`, `#countdownLabel` | 3 → 2 → 1 → GO! (GO stays 0.82 s); the track pill hides on mobile |
@@ -615,7 +615,7 @@ eta       = remaining / max(6, speedMs)           // seconds, shown as “约 mm
 - Breakpoints 1240 / 980 / 800 / 560 px plus `(max-height: 800px) and (min-width: 981px)` for short desktop windows:
   - ≤ 980 px: menu stacks and scrolls, setup panel max-width 640 px;
   - ≤ 800 px: HUD reflows — timer top-left, navigation top-right, rank / circuit under the timer, speedometer bottom-left, light pad bottom-right, spotter hidden, countdown pill hidden, spin banner moved down;
-  - ≤ 560 px: top bar hides brand and button labels (icons, Online button and `aria-label` remain), menu facts become a four-column grid.
+  - ≤ 560 px: top bar hides brand and button labels (icons, the top-bar icon link and `aria-label` remain), menu facts become a four-column grid.
 - `prefers-reduced-motion` collapses animation durations to 0.001 ms; buttons and links share a 2 px cyan `:focus-visible` outline.
 
 ---
@@ -657,7 +657,7 @@ Every read and write is wrapped in `try/catch`; under private mode or restrictiv
 - `node tools/build.mjs`: zero dependencies (`node:fs`, `node:path`, `node:url`), merges the 10 script modules into `game.js` and replaces the 5 font placeholders in `src/styles.css` to produce `styles.css`.
 - Fonts: `assets/fonts/SmileySans-Oblique.ttf.woff2` (~1.1 MB full font, so no Chinese glyph is missing in UI or posters), `BarlowCondensed-500/600/700/800.woff2`, `LICENSE.txt` (OFL 1.1).
 - `node tools/screenshots.mjs`: launches a local headless browser and writes 10 desktop captures into `assets/screenshots/` (`menu-day / menu-night / countdown / race-day / race-night / race-volcano-night / result / share / share-poster / history`) plus the root `tidebreaker-game-page.png`. It drives an external autopilot (candidate-lane scoring to avoid obstacles and boats, pure-pursuit tap steering, lifting before corners) in 1/60 s steps using only arrow-key input to run a real Sunrise Cove race (about 61.3 s, 0 spins, 199 km/h top speed, champion) producing `result.png / share.png / share-poster.png / history.png`. Mobile captures (`mobile*.png`) are written by test 12.
-- **Online hosting**: the site is published by GitHub Pages' branch deployment straight from the root of `main` — the root `CNAME` file sets the custom domain `boat.lucumt.info` and `.nojekyll` skips Jekyll so files are served as plain static assets; no custom Actions workflow is used. Live at <https://boat.lucumt.info> (fallback <https://flyfox-game.github.io/boat/>); pushing to `main` makes GitHub rebuild and republish automatically.
+- **Online hosting**: <https://boat.lucumt.info> (fallback <https://flyfox-game.github.io/boat/>), published automatically by GitHub Pages from the root of `main` (`CNAME` + `.nojekyll`).
 - `deepseek.svg` in the repository root is only used by the “code and documentation generated by DeepSeek” notice at the top of the README, and `tidebreaker-game-page.png` plus `assets/screenshots/` are only used for documentation; the game page never loads them.
 - The delivered folder contains no `node_modules`, `package.json` or build cache; the source is hosted at <https://github.com/flyfox-game/boat> (`main` branch).
 

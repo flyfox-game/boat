@@ -7,9 +7,9 @@
 
 纯 HTML + CSS + 原生 JavaScript 实现的 **3D 摩托艇竞速游戏**：十艘摩托艇在同一条起跑线上并排出发，在六条有左有右、非圆环的水上赛道中与九艘 AI 赛艇争夺冠军。按住加速键越久速度越快，最高冲上 **200 km/h**；左右方向键轻点一次只转一小步（约 2.6°），按住则缓慢持续转向。撞到赛道边缘或障碍物原地打圈等待 **2 秒**，撞到其他赛艇双方原地打圈等待 **4 秒**；碰撞瞬间赛艇会沿赛道弹开 **2 个车身（7.8 m）**，避免恢复后立刻二次碰撞，等待结束后艇首自动回正。艇身修长（宽度为常规的一半），十艘赛艇各有一枚专属 logo 徽章，出现在 3D 标签、导航小地图与结算名次表中。只要任意一方率先冲过终点，比赛立即结束。
 
-- **在线体验**：<https://boat.lucumt.info>（GitHub Pages 自定义域名；备用地址 <https://flyfox-game.github.io/boat/>），桌面与手机浏览器均可直接打开。
+- **在线体验**：<https://boat.lucumt.info>（备用 <https://flyfox-game.github.io/boat/>）。
 - **本地直接打开即玩**：双击 `index.html` 即可在本地浏览器中运行；不需要安装 Node.js、npm、任何第三方包，也不需要联网或构建。
-- **项目仓库**：<https://github.com/flyfox-game/boat>（源码托管在 GitHub；页面右上角的「在线版」按钮指向线上地址 <https://boat.lucumt.info>）。
+- **项目仓库**：<https://github.com/flyfox-game/boat>。
 - **零依赖、离线可用**：没有第三方库、没有 CDN、没有外部图片或音频文件。3D 画面由 Canvas 2D 软件 3D 管线实时绘制，背景音乐、引擎声与全部音效由 Web Audio API 实时合成；仅内置两套开源字体（得意黑与 Barlow Condensed，已以 base64 内嵌到 `styles.css`）。
 - 实现原理与系统架构见 [ARCHITECTURE.zh-CN.md](./ARCHITECTURE.zh-CN.md)（[English](./ARCHITECTURE.md)）。
 
@@ -42,9 +42,9 @@
 
 ## 快速开始
 
-> **两种游玩方式**：双击 `index.html` 在本地直接打开使用，或访问 <https://boat.lucumt.info> 体验在线版。
+> **两种游玩方式**：双击 `index.html` 在本地直接打开使用，或访问 <https://boat.lucumt.info> 在线游玩。
 
-1. 在文件管理器中双击 **`index.html`**（或把它拖进浏览器窗口）即可运行，需保留同目录的 `styles.css` 与 `game.js`。推荐使用桌面版 Edge / Chrome；也可以直接访问在线版 <https://boat.lucumt.info>，或使用任意静态文件服务器（如 `npx serve .`、`python -m http.server 8000`）。
+1. 在文件管理器中双击 **`index.html`**（或把它拖进浏览器窗口）即可运行，需保留同目录的 `styles.css` 与 `game.js`。推荐使用桌面版 Edge / Chrome；也可以使用任意静态文件服务器（如 `npx serve .`、`python -m http.server 8000`）。
 2. 主菜单左侧展示玩法速览与本地档案入口，右侧「赛事设置」依次选择难度、赛道与比赛时限（默认 **5 分钟**，可调 1–15 分钟）。
 3. 点击「鸣笛出发」或按 `Enter` 开始。发令倒计时期间镜头拉远，展示十艘赛艇在起点线上并排待发；鸣笛后镜头平滑推近到追尾视角。
 4. 受浏览器自动播放策略限制，首次点击或按键后才会启动声音；右上角声音按钮会从「点击开声」变为「音乐 开」，之后背景音乐贯穿主菜单、比赛、暂停与结算界面。
@@ -65,7 +65,7 @@
 | 主菜单 `Enter` | 开始比赛（焦点在其它按钮上时按下会激活该按钮） |
 | 主菜单 `←` `→` 或 `1` `2` `3` | 选择简单 / 中等 / 困难；`[` `]` 在当前难度的两条赛道间切换 |
 | 暂停界面 `Enter` / 结算界面 `Enter` | 继续比赛 / 再战一局（焦点离开按钮时） |
-| 右上角「在线版」按钮（地球图标） | 在新标签页打开线上地址 <https://boat.lucumt.info>；沿用原顶栏按钮位置、`#githubLink` 标识与样式 |
+| 右上角 GitHub 图标按钮 | 在新标签页打开线上版 <https://boat.lucumt.info> |
 | 分享面板 | 预览 1080×1440 海报，可保存 PNG、复制战绩文案；支持 `navigator.share` 的设备还可调起系统分享 |
 
 ## 需求对照
@@ -80,7 +80,7 @@
 | 6 | 撞赛道边缘或障碍物原地打圈等待 2 秒；撞其他游艇原地打圈等待 4 秒 | `SPIN.EDGE = SPIN.OBSTACLE = 2.0`、`SPIN.BOAT = 4.0`；等待期间位置冻结、持续旋转、速度归零、输入无效；碰撞瞬间沿赛道弹开 **2 个车身（7.8 m）** 后开始打圈；**等待结束后艇首自动回正到当前赛道前进方向**，并给予短暂保护；玩家与 AI 相撞时两艇前后分开并双方同时打圈 4 秒 |
 | 7 | 只要有一方到达终点，游戏结束 | 每帧检测所有赛艇；任何一艘（玩家或 AI）越过终点立即进入 `finished` 并弹出结算面板，记录冠军与最终排名；时间到且无人冲线时按当前进度排名 |
 | 9 | 全程背景音乐 | 单一 `AudioEngine` 持续调度昼夜两套原创合成器配乐（主菜单、倒计时、比赛、暂停压低、结算界面都持续播放），叠加海浪环境声与随速度变化的引擎声 |
-| 10 | 页面上要有链接按钮（原 GitHub 按钮，现为「在线版」按钮） | 顶栏右上角 `#githubLink` 链接按钮（`target="_blank"`、`rel="noopener noreferrer"`、`aria-label`），桌面端与手机端均可见；按用户后续要求，按钮文字改为「在线版」、图标改为地球，链接指向线上地址 <https://boat.lucumt.info>，分享文案与海报页脚同样使用 `boat.lucumt.info`（见 `SITE_URL`）；源码仓库地址保留在文档与 `config.GITHUB_URL` 中 |
+| 10 | 页面上要有线上版入口链接 | 顶栏右上角 GitHub 图标按钮（`#githubLink`，仅图标，`target="_blank"`、`rel="noopener noreferrer"`、`aria-label`），桌面端与手机端均可见，指向 <https://boat.lucumt.info>；分享文案与海报页脚使用同一地址 |
 | 11 | 统计与分享历史记录 | `localStorage` 保存至多 60 条历史；「赛事档案」展示总场次、冠军数、胜率、最快夺冠、名次分布柱状图、近期战绩、各难度战绩与完整记录表；支持分享整份档案海报、单场战报海报、复制文案、保存 PNG 与系统分享 |
 | 12 | 3D 场景展示 | 自研 Canvas 2D 软件 3D 管线：透视投影、近平面裁剪、画家算法、双面光照、距离雾化、程序化摩托艇 / 道具 / 障碍 / 门架模型、粒子水花、软泡沫尾迹、发光精灵，以及带专属 logo 徽章并上下错开的 3D 标签 |
 | 13 | 仿照 `shooting` 添加中英文版设计文档与说明文档 | 本文件、`README.en.md`、`ARCHITECTURE.zh-CN.md`、`ARCHITECTURE.md`，并附 `docs/superpowers/` 设计说明与实现计划；目录结构、构建脚本、测试驱动与截图组织方式同样沿用 `shooting` |
@@ -224,7 +224,7 @@ boat/
 - **状态机**：`menu → countdown → playing ⇄ paused`，`playing → finished → countdown / menu`。
 - **主循环**：`requestAnimationFrame` → `game.frame(dt)`（主题过渡、状态模拟、镜头、引擎声）→ `game.render()`（天空、世界、赛艇、特效、发光、标签、速度线）→ `ui.syncHUD()`（名次、计时、速度、灯光、打圈提示、导航小地图）。
 - **源码合并**：`node tools/build.mjs` 仅用 Node 内置模块，把 `src/00-…` 到 `80-…` 按顺序包进一个 IIFE 生成 `game.js`，并将 `assets/fonts/` 中的 5 个 woff2 字体替换为 `data:font/woff2;base64,…` 生成 `styles.css`。运行游戏无需执行此脚本。
-- **在线访问与部署**：站点通过 GitHub Pages 的「分支部署」直接发布 `main` 分支根目录，不依赖自定义 GitHub Actions 工作流；根目录的 `CNAME` 指向自定义域名 `boat.lucumt.info`，`.nojekyll` 让页面按原始静态文件发布。线上地址为 <https://boat.lucumt.info>（备用 <https://flyfox-game.github.io/boat/>），推送到 `main` 后 GitHub 会自动重新构建并发布。
+- **在线访问**：<https://boat.lucumt.info>（备用 <https://flyfox-game.github.io/boat/>），由 GitHub Pages 从 `main` 分支根目录自动发布（`CNAME` + `.nojekyll`）。
 - **调试接口**：控制台可通过 `window.__TIDE__` 访问 `game / audio / ui / renderer / effects / config / share`，以及 `getState()`、`getGeo(id)`、`getNavigationInfo()`、`startRaceNow(opts)`、`teleportBoat(id, s, lateral, yawOffset, speed)`、`forceSpin(id, cause)`、`setBoatSpeed(id, speed)`、`getBoatMesh(id)`、`logoSvgMarkup(id)`、`drawBoatLogo(...)`、`debugSimulate(seconds, input)`、`addTestRecord(rec)`、`getEventLog()` 等测试辅助方法；`config.physics` 暴露四个动态物理纯函数，`config` 同时暴露 `LOGOS / BOAT_LENGTH / BOAT_HALF_LENGTH / BOAT_WIDTH_SCALE / AI_SEPARATE_DIST` 等常量。
 
 详细的分层视图、数值公式、模块接口、渲染与音频管线、AI 规划与测试设计见 [ARCHITECTURE.zh-CN.md](./ARCHITECTURE.zh-CN.md)。
@@ -240,7 +240,7 @@ node tools/screenshots.mjs          # 可选：重新生成文档截图（约 27
 
 测试通过 DevTools 协议启动无头浏览器并直接打开 `file://…/index.html`，覆盖：
 
-1. **离线加载与零依赖**：页面标题、主菜单、字体已内嵌并可用、仅引用同目录 `game.js` / `styles.css`、全程无 http(s) 请求、顶栏「在线版」按钮文字 / 链接指向线上地址 / 新标签页 / `rel` / 可见性、默认 5 分钟、默认难度与赛道卡片、三档难度与六条唯一赛道、200 km/h 配置。
+1. **离线加载与零依赖**：页面标题、主菜单、字体已内嵌并可用、仅引用同目录 `game.js` / `styles.css`、全程无 http(s) 请求、顶栏 GitHub 图标按钮（仅图标、无文字）链接指向线上地址 / 新标签页 / `rel` / 可见性、默认 5 分钟、默认难度与赛道卡片、三档难度与六条唯一赛道、200 km/h 配置。
 2. **昼夜模式**：按钮与 `N` 键切换、`data-theme` 与 `aria-pressed`、配乐情绪切换、`themeMix` 过渡到 1、渲染画面数据与面片数变化、偏好跨刷新持久化。
 3. **难度 / 赛道 / 时限**：卡片与数字键 / 方括号切换、缩略图实际绘制、六条赛道几何差异（宽度、长度、最小曲率半径、急弯占比、障碍数、岸线不折叠），并逐条验证**不是圆环**：同时拥有明显左弯与右弯（左弯 > 360°、右弯 > 80°）、6 段以上左右交替弯道、到形心半径起伏比 ≤ 0.65；默认 300 秒、加减与预设、1–15 分钟夹取、设置跨刷新恢复。
 4. **同线起跑与操控**：点击出发解锁音频、十艇 `raceDist = 0` 且横向间距大于碰撞距离、倒计时 3→2→1→GO、倒计时镜头拉远、HUD 初始值、`↑` 加速灯与速度 / 导航 / 计时更新、持续按住越久越快、`↓` 减速灯与动态制动、`←→` 转向灯与偏航角（含**轻点一步 ≈ 0.045 rad、按住再缓慢回转、连续 5 次轻点 ≈ 5 步**的专项断言）、`WASD` 同义键、逆行提示、震屏衰减归零、小地图随位置变化、进度 / 距离 / ETA、配乐调度持续推进。
@@ -251,7 +251,7 @@ node tools/screenshots.mjs          # 可选：重新生成文档截图（约 27
 9. **历史记录与统计**：6 条种子记录的统计结果（总场次 / 胜率 / 登台 / 最快夺冠 / 名次分布 / 近期战绩 / 各难度）、菜单档案摘要、历史弹层 KPI / 10 根柱状条 / 近期芯片 / 记录表、`H` 与 `Esc`、单条分享后返回历史弹层、整份档案分享与文案、两步清空、刷新持久化、坏 JSON 与非法记录容错、最多 60 条上限。
 10. **分享**：1080×1440 战报海报绘制（颜色层次、品牌色、文案、Blob 大小、嵌入快照）、Clipboard 复制与 `execCommand` 回退及全部失败提示、保存 PNG（校验下载文件 PNG 文件头与 IHDR 尺寸）、系统分享附带 PNG / 用户取消静默 / 失败回退文案复制、遮罩与 `Esc` 关闭、无快照旧记录的兜底海报。
 11. **暂停 / 静音 / 全程音乐**：`Enter` 出发、倒计时与比赛中音频电平、`P` 暂停冻结计时并压低音乐总线（调度继续）、跳过模拟无效、`P` 与按钮恢复、暂停中重开、`M` 与声音按钮静音 / 恢复（主增益变化、偏好同步、调度继续）、结算界面音乐继续、`Enter` 再战、返回主菜单后音乐继续。
-12. **手机竖屏**：390×844 布局无横向溢出、在线版按钮与设置面板位于视口内、HUD 各模块不越界且速度盘 / 灯光面板、计时器 / 导航面板互不重叠、触控按住「加速」键生效并同步灯光、松开停止，输出 `mobile-menu.png` / `mobile.png` / `mobile-race.png`。
+12. **手机竖屏**：390×844 布局无横向溢出、顶栏图标按钮与设置面板位于视口内、HUD 各模块不越界且速度盘 / 灯光面板、计时器 / 导航面板互不重叠、触控按住「加速」键生效并同步灯光、松开停止，输出 `mobile-menu.png` / `mobile.png` / `mobile-race.png`。
 13. **无未捕获异常**：整个测试流程 `pageErrors` 与 `consoleErrors` 均为空。
 
 ## 本地数据与清空
